@@ -15,6 +15,9 @@ dep-vet crates serde@1.0.229       # exact version
 
 dep-vet go github.com/gin-gonic/gin        # Go module
 dep-vet go github.com/gin-gonic/gin@v1.9.1 # exact version
+
+dep-vet jsr @std/assert                    # JSR
+dep-vet jsr @std/assert@1.0.19             # exact version
 ```
 
 Vetting is read-only. `dep-vet` never installs the package, never writes a
@@ -87,7 +90,7 @@ Exits `3` if any package could not be checked.
 | `bun.lock` | `packages` tuples (JSONC) | unreadable entries |
 | `pnpm-lock.yaml` | v5/v6/v9 keys, peer suffixes stripped | unrecognized keys |
 | `yarn.lock` | classic and Berry entries | entries without a version; workspace links ignored |
-| `deno.lock` | npm entries | JSR packages, noted without failing |
+| `deno.lock` | npm and JSR entries | JSR advisories, which OSV does not publish |
 | `Cargo.lock` | registry packages | git dependencies |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 

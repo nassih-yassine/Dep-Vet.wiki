@@ -32,6 +32,7 @@ CLI (clap)
 | `src/pypi.rs` | PyPI JSON API, version resolution, sdist-only detection, yanked releases |
 | `src/crates.rs` | crates.io API, owner list, publisher, yanked releases |
 | `src/go.rs` | deps.dev Go module index, versions, publish times, deprecation |
+| `src/jsr.rs` | JSR meta/package APIs, repository, archived flag |
 | `src/osv.rs` | advisory IDs, per-advisory detail fetch, severity mapping |
 | `src/http.rs` | one agent, 64 MB body limit, cache read/write policy |
 | `src/cache.rs` | SQLite cache: TTL, stale fallback |
@@ -45,7 +46,7 @@ CLI (clap)
 ## Ecosystems and honest absences
 
 `Ecosystem` names the ecosystem in reports and OSV queries instead of a string
-literal, and four variants exist today: npm, PyPI, crates.io, and Go. `Profile` lists which signals an
+literal, and five variants exist today: npm, PyPI, crates.io, Go, and JSR. `Profile` lists which signals an
 ecosystem can support. A disabled signal produces no finding, appears as
 `not_checked` in the human report and JSON (omitted when everything ran), and
 never influences the exit code. A second ecosystem lands with its source; the
