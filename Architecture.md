@@ -44,6 +44,11 @@ CLI (clap)
 Unix seconds. No I/O, no clock, no environment. Freshness rules are
 deterministic in tests because time is a parameter.
 
+**Two concurrency caps.** Advisory details fetch 8 at a time per package;
+lockfile audits run 4 packages at a time. Both batches join before the next
+starts, which keeps output order stable and keeps the burst of requests to OSV
+and npm predictable.
+
 **The cache policy is deliberate.** Fresh entries skip the network; stale
 entries are used only for network errors and 5xx. A `404` never falls back, or a
 deleted package would look alive.
