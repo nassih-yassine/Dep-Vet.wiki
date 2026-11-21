@@ -51,7 +51,9 @@ deleted package would look alive.
 **`querybatch` returns IDs only.** OSV's batch endpoint answers with little more
 than advisory IDs. Summary, aliases, and severity come from
 `GET /v1/vulns/{id}`. Treating the batch as full records shows "advisory without
-a summary" for every real advisory.
+a summary" for every real advisory. Details are fetched 8 at a time: 25 parallel
+requests per package invited rate limiting, and a 429 mid-list turns the rest
+into "details unavailable".
 
 **One HTTP client.** Registry and OSV share an agent, a body limit, and a cache.
 ureq's default body cap is 10 MB; the client raises it to 64 MB because large
