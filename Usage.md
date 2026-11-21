@@ -68,6 +68,18 @@ Reads the lockfile now and the same file at the base revision, diffs
   `requirements*.txt`, `Cargo.lock`, `go.mod`, `poetry.lock`, or `uv.lock`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
 
+## Inspect a release archive
+
+```sh
+dep-vet inspect npm lodash@4.17.20      # download, verify, scan source
+dep-vet diff npm lodash@4.17.20 lodash@4.17.21
+```
+
+Archives are extracted in memory under hard caps (25 MB compressed, 100 MB
+total, 10k entries, 5 MB/file); absolute paths, `..`, symlinks, and hardlinks
+are skipped. `present` provenance means an attestation exists, not that it was
+verified. Nothing is executed.
+
 ## What to do about a finding
 
 Reports with advisories end with the fix, not just the problem:

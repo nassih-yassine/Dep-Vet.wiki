@@ -44,6 +44,8 @@ dep-vet nuget Newtonsoft.Json              # and for NuGet
 dep-vet maven org.slf4j:slf4j-api          # and for Maven
 dep-vet composer monolog/monolog           # and for Composer
 dep-vet audit gradle.lockfile              # Gradle dependency locking
+dep-vet inspect npm lodash@4.17.20         # scan the release archive
+dep-vet diff npm lodash@4.17.20 4.17.21    # compare two releases
 dep-vet lock package-lock.json --base main # before merging a lockfile change
 dep-vet npm crossenv --json                # for CI
 ```

@@ -40,6 +40,9 @@ CLI (clap)
 | `src/osv.rs` | advisory IDs, per-advisory detail fetch, severity mapping |
 | `src/http.rs` | one agent, 64 MB body limit, cache read/write policy |
 | `src/cache.rs` | SQLite cache: TTL, stale fallback |
+| `src/archive/` | safe tar.gz/zip/gem extraction, in-memory, capped |
+| `src/inspect.rs` | archive URLs, checksums, provenance, release diff |
+| `src/rules.rs` | static text rules with id, severity, confidence, file, line |
 | `src/signals.rs` | the rules: metadata in, findings out |
 | `src/typosquat.rs` | Levenshtein, homoglyph folding, popular-name seed |
 | `src/report.rs` | human and JSON rendering |
