@@ -42,9 +42,10 @@ bodies over 65,536 characters) and the full output always lands in the job log.
 ## Weekly data refresh
 
 `.github/workflows/refresh-popular.yml` regenerates the download-ranked npm
-candidate list every Monday at 04:00 UTC, or on demand. It pushes a
-`bot/refresh-popular-npm` branch, opens or updates a PR, and enables auto-merge:
-CI still gates the update, and the PR waits if auto-merge is disabled.
+candidate list every Monday at 04:00 UTC, or on demand. It validates the data
+with `cargo test`, pushes a `bot/refresh-popular-npm` branch, opens or updates a
+PR, enables auto-merge, and approves the bot PR's parked CI run so the required
+check exists. The PR merges itself when the check is satisfied.
 
 ## Roll your own job
 
