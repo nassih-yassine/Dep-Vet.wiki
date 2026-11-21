@@ -14,6 +14,12 @@ source does not ship.
 | Deprecated | WARN | The registry carries a deprecation notice; the message is shown verbatim. |
 | No repository | INFO | No source repository declared, so the tarball cannot be traced to source. |
 
+## When the advisory list is partial
+
+A package can have more advisories than one run fetches. dep-vet caps detail
+fetches at 25 per package and adds an INFO finding saying how many were skipped.
+A truncated list is never shown as complete.
+
 ## Why install scripts escalate
 
 Install scripts alone are legitimate: native modules compile at install time.
