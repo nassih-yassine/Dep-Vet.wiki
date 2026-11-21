@@ -18,6 +18,9 @@ dep-vet go github.com/gin-gonic/gin@v1.9.1 # exact version
 
 dep-vet jsr @std/assert                    # JSR
 dep-vet jsr @std/assert@1.0.19             # exact version
+
+dep-vet gem rack                           # RubyGems
+dep-vet gem rack@3.2.9                     # exact version
 ```
 
 Vetting is read-only. `dep-vet` never installs the package, never writes a
@@ -91,6 +94,7 @@ Exits `3` if any package could not be checked.
 | `pnpm-lock.yaml` | v5/v6/v9 keys, peer suffixes stripped | unrecognized keys |
 | `yarn.lock` | classic and Berry entries | entries without a version; workspace links ignored |
 | `deno.lock` | npm and JSR entries | JSR advisories, which OSV does not publish |
+| `Gemfile.lock` | remote `GEM` specs | `PATH`/`GIT` sections; yanked versions are absent from the API |
 | `Cargo.lock` | registry packages | git dependencies |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 
