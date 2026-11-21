@@ -28,7 +28,7 @@ Built means merged to `main` and covered by tests.
 
 1. **Download-ranked seed** for `dep-vet npm`; lockfile and audit checks
    already compare against your own dependencies.
-2. **`.depvet.toml` allowlists**, with a reason required per entry.
+2. **Lockfiles for `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`, Poetry, uv.**
 
 ## Designed, not started
 
@@ -37,8 +37,8 @@ Built means merged to `main` and covered by tests.
   checked. The full design is kept locally by the maintainer.
 - **Tree-wide advisories**: cover the installed graph, not just the package or
   the diff.
-- **Non-npm lockfiles**: `requirements.txt`, `Cargo.lock`, `go.mod`,
-  `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`.
+- **Non-standard lockfiles**: `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`,
+  `poetry.lock`, `uv.lock`.
 
 ## Not planned
 
