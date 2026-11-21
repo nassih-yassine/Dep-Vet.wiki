@@ -94,6 +94,17 @@ Exits `3` if any package could not be checked.
 Typosquat comparison uses the seed list for a whole tree, because every
 dependency would resemble some other dependency.
 
+## Watch mode
+
+```sh
+dep-vet watch package-lock.json
+```
+
+Audits once, then re-audits whenever that file changes on disk. Saves are
+debounced (300 ms), so one edit produces one rerun. `Ctrl-C` stops it; without an
+argument it watches the nearest `package-lock.json`. Any supported lockfile
+works.
+
 ## Exit codes
 
 | Code | Meaning |
