@@ -24,6 +24,9 @@ dep-vet gem rack@3.2.9                     # exact version
 
 dep-vet nuget Newtonsoft.Json              # NuGet
 dep-vet nuget Newtonsoft.Json@13.0.3       # exact version
+
+dep-vet maven org.slf4j:slf4j-api          # Maven Central
+dep-vet maven org.slf4j:slf4j-api@2.0.17   # exact version
 ```
 
 Vetting is read-only. `dep-vet` never installs the package, never writes a
