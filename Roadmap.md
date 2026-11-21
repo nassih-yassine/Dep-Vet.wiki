@@ -18,14 +18,12 @@ Built means merged to `main` and covered by tests.
 
 ## Next
 
-1. **Prebuilt binaries** via `cargo-dist`, so the PR workflow stops compiling
-   from source and users stop needing a Rust toolchain.
-2. **Popular-name list from download counts** instead of the curated seed, which
+1. **Popular-name list from download counts** instead of the curated seed, which
    is the current limit on typosquat accuracy.
-3. **Parallel fetches across packages** in a lockfile audit. Advisory details
+2. **Parallel fetches across packages** in a lockfile audit. Advisory details
    are fetched in parallel now; the packages themselves are still sequential, so
    a PR adding 50 dependencies is 50 cold audits one after another.
-4. **`.depvet.toml` allowlists**, with a reason required per entry.
+3. **`.depvet.toml` allowlists**, with a reason required per entry.
 
 ## Designed, not started
 

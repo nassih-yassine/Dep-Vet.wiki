@@ -1,5 +1,23 @@
 # Installation
 
+## Prebuilt binary
+
+Linux and macOS:
+
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf \
+  https://github.com/nassih-yassine/Dep-Vet/releases/latest/download/dep-vet-installer.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://github.com/nassih-yassine/Dep-Vet/releases/latest/download/dep-vet-installer.ps1 | iex
+```
+
+Releases are checksummed (`sha256.sum`) and cover Linux and macOS on aarch64
+and x86_64, plus Windows x86_64.
+
 ## From source
 
 ```sh

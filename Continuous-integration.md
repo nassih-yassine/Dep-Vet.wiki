@@ -27,16 +27,16 @@ editing the previous comment instead of adding a new one on every push.
 | `2` high risk | fail |
 | `3` could not check | fail |
 
-There are no release binaries yet, so the action compiles dep-vet from source:
-roughly a minute and a half per run. Prebuilt binaries are the next roadmap
-item.
+The action downloads the prebuilt installer for `ref` (default `v0.1.0`), so a
+run starts in seconds. When that ref has no release it falls back to compiling
+from source.
 
 Optional inputs: `lockfile` (default `package-lock.json`), `base` (defaults to
-the pull request base branch), and `ref` (default `main`).
+the pull request base branch), and `ref` (default `v0.1.0`).
 
-**`uses:` pins the workflow file, not the binary.** The install step builds the
-`ref` input, so pass `ref: v0.1.0` once tags exist; otherwise a moving `main`
-runs as the tool. Very long reports are truncated in the comment (GitHub rejects
+**`uses:` pins the workflow file, not the binary.** The install step follows the
+`ref` input, so a moving `main` would run as the tool; keep `ref` on a tag you
+reviewed. Very long reports are truncated in the comment (GitHub rejects
 bodies over 65,536 characters) and the full output always lands in the job log.
 
 ## Roll your own job
