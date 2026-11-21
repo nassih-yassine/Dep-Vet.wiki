@@ -6,7 +6,7 @@
 advisories, then answers the question you actually have at that moment: what
 will this package do when it runs on my machine?
 
-It covers npm, PyPI, crates.io, Go modules, JSR, RubyGems, NuGet, and Maven: install-time execution, name proximity to packages you
+It covers npm, PyPI, crates.io, Go modules, JSR, RubyGems, NuGet, Maven, and Composer: install-time execution, name proximity to packages you
 trust, package age, who published the version you are about to install, known
 advisories, and deprecation — each finding linked to the raw evidence it came
 from. No account,
@@ -42,6 +42,7 @@ dep-vet jsr @std/assert                    # and for JSR
 dep-vet gem rack                           # and for RubyGems
 dep-vet nuget Newtonsoft.Json              # and for NuGet
 dep-vet maven org.slf4j:slf4j-api          # and for Maven
+dep-vet composer monolog/monolog           # and for Composer
 dep-vet lock package-lock.json --base main # before merging a lockfile change
 dep-vet npm crossenv --json                # for CI
 ```
