@@ -6,9 +6,10 @@
 advisories, then answers the question you actually have at that moment: what
 will this package do when it runs on my machine?
 
-It reports install-time execution, name proximity to popular packages, package
-age, who published the version you are about to install, known advisories, and
-deprecation — each finding linked to the raw evidence it came from. No account,
+It covers npm and PyPI: install-time execution, name proximity to packages you
+trust, package age, who published the version you are about to install, known
+advisories, and deprecation — each finding linked to the raw evidence it came
+from. No account,
 no API key, no telemetry, no risk score.
 
 ```console
@@ -34,6 +35,7 @@ npm/crossenv@0.0.2-security
 cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
 
 dep-vet npm express@5.3.0                  # before adding a package
+dep-vet pypi requests==2.31.0              # same check for PyPI
 dep-vet lock package-lock.json --base main # before merging a lockfile change
 dep-vet npm crossenv --json                # for CI
 ```

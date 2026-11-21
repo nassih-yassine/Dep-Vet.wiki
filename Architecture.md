@@ -27,7 +27,8 @@ CLI (clap)
 | `src/cli.rs` | clap surface |
 | `src/model.rs` | `PackageSpec`, `Severity`, `Finding`, `PackageReport`, `LockReport` |
 | `src/lockfile.rs` | `package-lock.json` v2/v3 parsing, flat diff, `git show` access |
-| `src/registry.rs` | packument fetch + parsing, download counts, repo URL normalization |
+| `src/registry.rs` | npm packument fetch + parsing, download counts, repo URL normalization |
+| `src/pypi.rs` | PyPI JSON API, version resolution, sdist-only detection, yanked releases |
 | `src/osv.rs` | advisory IDs, per-advisory detail fetch, severity mapping |
 | `src/http.rs` | one agent, 64 MB body limit, cache read/write policy |
 | `src/cache.rs` | SQLite cache: TTL, stale fallback |
@@ -41,7 +42,7 @@ CLI (clap)
 ## Ecosystems and honest absences
 
 `Ecosystem` names the ecosystem in reports and OSV queries instead of a string
-literal, and one variant exists today: npm. `Profile` lists which signals an
+literal, and two variants exist today: npm and PyPI. `Profile` lists which signals an
 ecosystem can support. A disabled signal produces no finding, appears as
 `not_checked` in the human report and JSON (omitted when everything ran), and
 never influences the exit code. A second ecosystem lands with its source; the

@@ -11,6 +11,8 @@ Built means merged to `main` and covered by tests.
 - `dep-vet lock package-lock.json --base <ref>` — audit newly added
   dependencies against a git revision, four packages at a time.
 - `--json` for both commands, with `verdict` and `exit_code` included.
+- PyPI: `dep-vet pypi <name>[==version]`, sdist-only build warning, yanked
+  releases, PyPI typosquat seed, OSV ecosystem `PyPI`.
 - GitHub Actions: CI on every push, plus a reusable PR workflow that runs
   `lock` and keeps one sticky comment updated.
 - Hermetic test suite: the end-to-end tests pass in a network namespace with

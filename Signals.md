@@ -6,6 +6,7 @@ source does not ship.
 | Signal | Severity | What it means |
 |---|---|---|
 | Advisories | High/Warn/Info from OSV | Known vulnerabilities for this exact version, one finding per advisory, linking to its OSV record and CVE aliases. If OSV is unreachable the report says so as an INFO finding instead of implying the package is clean. |
+| Build from source | WARN | PyPI only: no wheel for this version, so installing runs the project's PEP 517 backend as your user. |
 | Install scripts | WARN, HIGH when combined | `preinstall`/`install`/`postinstall` run during `npm install`. Combined with a fresh package, an unexpected publisher, or a typosquat name, this is the shape of a supply-chain attack. |
 | Typosquat | HIGH at ≤1 edit or homoglyph, WARN at 2 | Levenshtein distance to a curated list of popular names and, in a lockfile audit, to the names you already depend on. Lookalikes are folded (`1`/`l`, `0`/`o`, `rn`/`m`); names under 4 characters are skipped. A popular package is never flagged for resembling a nearby one, so `preact` next to `react` stays quiet. |
 | Fresh package | WARN | First publish less than 7 days ago: no track record to review. |
@@ -21,7 +22,12 @@ base lockfile. `dep-vet npm` does the same with the nearest `package-lock.json`,
 found by walking up from the current directory; `--no-local` turns that off.
 `crossenv` arriving next to an installed `cross-env` is the attack this catches,
 and it needs no download ranking: the list of names you trust is already on
-disk. Without any lockfile, the seed list stands alone.
+disk. Without any lockfile, the ecosystem's seed list stands alone: npm names for
+npm, PyPI names for PyPI.
+
+PyPI has no maintainer list or download figure in its JSON API. Those are
+reported as `not checked`, because a missing signal must never look like a
+clean one.
 
 ## When the advisory list is partial
 
