@@ -37,8 +37,7 @@ Built means merged to `main` and covered by tests.
   checked. The full design is kept locally by the maintainer.
 - **Tree-wide advisories**: cover the installed graph, not just the package or
   the diff.
-- **Non-standard lockfiles**: `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`,
-  `poetry.lock`, `uv.lock`.
+- **`deno.lock`** and other formats.
 
 ## Not planned
 

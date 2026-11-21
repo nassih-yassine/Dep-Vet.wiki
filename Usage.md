@@ -53,6 +53,9 @@ dep-vet audit poetry.lock            # PyPI via Poetry
 dep-vet audit uv.lock                # PyPI via uv
 dep-vet audit Cargo.lock             # crates.io
 dep-vet audit go.mod                 # Go
+dep-vet audit bun.lock               # Bun
+dep-vet audit pnpm-lock.yaml         # pnpm
+dep-vet audit yarn.lock              # Yarn classic and Berry
 ```
 
 Vets every package the lockfile installs and reports the worst verdict. A cold
@@ -65,6 +68,9 @@ Exits `3` if any package could not be checked.
 | `requirements*.txt` | `name==version`, extras stripped | unpinned lines, URLs, `-r`/`-e` |
 | `poetry.lock` | PyPI packages | git/path/URL sources |
 | `uv.lock` | PyPI packages, editable entries ignored | git/URL sources |
+| `bun.lock` | `packages` tuples (JSONC) | unreadable entries |
+| `pnpm-lock.yaml` | v5/v6/v9 keys, peer suffixes stripped | unrecognized keys |
+| `yarn.lock` | classic and Berry entries | entries without a version; workspace links ignored |
 | `Cargo.lock` | registry packages | git dependencies |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 
