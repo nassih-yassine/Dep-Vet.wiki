@@ -1,27 +1,59 @@
 # Continuous integration
 
-The dedicated GitHub Action with a sticky PR comment is on the [[Roadmap]]. In
-the meantime, `dep-vet lock` is designed to run in CI as a plain binary.
+## Reusable workflow
 
-## GitHub Actions
+Add one job to the repository that adds dependencies:
 
 ```yaml
 name: dependency review
+on: pull_request
 
+jobs:
+  dep-vet:
+    uses: nassih-yassine/Dep-Vet/.github/workflows/dep-vet.yml@main
+    permissions:
+      contents: read
+      pull-requests: write
+```
+
+It checks out with full history, installs dep-vet, diffs the lockfile against
+`origin/<base branch>`, and keeps **one** comment updated on the pull request —
+editing the previous comment instead of adding a new one on every push.
+
+| dep-vet exit | Job result |
+|---|---|
+| `0` clean | pass |
+| `1` warnings | pass, findings shown in the comment |
+| `2` high risk | fail |
+| `3` could not check | fail |
+
+There are no release binaries yet, so the action compiles dep-vet from source:
+roughly a minute and a half per run. Prebuilt binaries are the next roadmap
+item.
+
+Optional inputs: `lockfile` (default `package-lock.json`) and `base` (defaults
+to the pull request base branch).
+
+## Roll your own job
+
+If you prefer to own the workflow, run the binary yourself:
+
+```yaml
+name: dependency review
 on: pull_request
 
 jobs:
   dep-vet:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@stable
       - run: cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
-
-      - name: Vet new dependencies
-        run: dep-vet lock package-lock.json --base "origin/${{ github.base_ref }}"
+      - run: dep-vet lock package-lock.json --base "origin/${{ github.base_ref }}"
 ```
 
 Notes that save debugging time:
@@ -29,8 +61,8 @@ Notes that save debugging time:
 - `fetch-depth: 0` is required. `dep-vet lock` reads the base revision with
   `git show`; a shallow clone cannot resolve it.
 - Compare against `origin/<base>`, not the local branch name, in PR builds.
-- Exit `2` fails the job on a high-risk package. Exit `3` fails it when a check
-  could not run, which is intentional: an incomplete audit is not a pass.
+- Exit `2` fails on a high-risk package. Exit `3` fails when a check could not
+  run, which is intentional: an incomplete audit is not a pass.
 - Set `DEPVET_CACHE_DIR` and cache the directory between runs if the job adds
   many dependencies; otherwise every added package is a cold fetch.
 

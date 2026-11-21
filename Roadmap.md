@@ -11,13 +11,15 @@ Built means merged to `main` and covered by tests.
 - `dep-vet lock package-lock.json --base <ref>` — audit newly added
   dependencies against a git revision.
 - `--json` for both commands, with `verdict` and `exit_code` included.
+- GitHub Actions: CI on every push, plus a reusable PR workflow that runs
+  `lock` and keeps one sticky comment updated.
 - Hermetic test suite: the end-to-end tests pass in a network namespace with
   only loopback.
 
 ## Next
 
-1. **GitHub Action** wrapping `lock` with a sticky PR comment, so a reviewer
-   reads one comment instead of job logs.
+1. **Prebuilt binaries** via `cargo-dist`, so the PR workflow stops compiling
+   from source and users stop needing a Rust toolchain.
 2. **Popular-name list from download counts** instead of the curated seed, which
    is the current limit on typosquat accuracy.
 3. **Parallel fetches** for lockfile audits. A PR adding 50 dependencies is
@@ -31,7 +33,6 @@ Built means merged to `main` and covered by tests.
   checked. See `docs/superpowers/specs/2026-11-21-multi-ecosystem-design.md`.
 - **Tree-wide advisories**: cover the installed graph, not just the package or
   the diff.
-- **Prebuilt binaries** via `cargo-dist`, plus a shell installer.
 - **Non-npm lockfiles**: `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`.
 
 ## Not planned
