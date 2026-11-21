@@ -83,6 +83,9 @@ findings, so consumers do not re-implement severity rules.
 
 The lockfile variant adds `lockfile`, `base`, `new_packages`, and `errors`.
 
+`hidden_advisories` is non-zero when the advisory list was truncated at the
+25-per-package cap; the report also carries an INFO finding saying so.
+
 ## Color
 
 Color is enabled only on a terminal. `--no-color` and `NO_COLOR` turn it off,
