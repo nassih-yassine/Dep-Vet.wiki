@@ -39,6 +39,13 @@ the pull request base branch), and `ref` (default `v0.1.0`).
 reviewed. Very long reports are truncated in the comment (GitHub rejects
 bodies over 65,536 characters) and the full output always lands in the job log.
 
+## Weekly data refresh
+
+`.github/workflows/refresh-popular.yml` regenerates the download-ranked npm
+candidate list every Monday at 04:00 UTC, or on demand. It pushes a
+`bot/refresh-popular-npm` branch, opens or updates a PR, and enables auto-merge:
+CI still gates the update, and the PR waits if auto-merge is disabled.
+
 ## Roll your own job
 
 If you prefer to own the workflow, run the binary yourself:
