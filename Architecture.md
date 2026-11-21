@@ -68,4 +68,4 @@ npm packuments exceed it.
 PyPI, crates.io, and Go are designed but not built. The plan is an `Ecosystem`
 enum plus a `PackageSource` trait, with per-ecosystem `Profile` flags so a
 signal that does not exist is reported as **not checked**, never as clean. Full
-design: `docs/superpowers/specs/2026-11-21-multi-ecosystem-design.md`.
+design is kept locally by the maintainer, not published.

@@ -14,8 +14,7 @@ Note that bun runs lifecycle scripts only for `trustedDependencies`, so a
 `postinstall` warning is true metadata but a smaller risk there than under npm.
 
 **Does it support Python, Rust, or Go?**
-Not yet. npm only. The design for PyPI, crates.io, and Go exists in
-`docs/superpowers/specs/2026-11-21-multi-ecosystem-design.md`; see [[Roadmap]].
+Not yet. npm only. PyPI, crates.io, and Go are designed but not built; see [[Roadmap]].
 
 **Why does an unknown subcommand exit 3 and not 2?**
 `2` means "high risk" in this contract. clap's own usage-error code is also `2`,

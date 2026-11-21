@@ -30,7 +30,7 @@ Built means merged to `main` and covered by tests.
 
 - **PyPI, crates.io, Go.** `Ecosystem` enum, `PackageSource` trait, and a
   per-ecosystem `Profile` so a signal that does not exist is reported as not
-  checked. See `docs/superpowers/specs/2026-11-21-multi-ecosystem-design.md`.
+  checked. The full design is kept locally by the maintainer.
 - **Tree-wide advisories**: cover the installed graph, not just the package or
   the diff.
 - **Non-npm lockfiles**: `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`.

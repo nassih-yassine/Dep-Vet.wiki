@@ -49,5 +49,5 @@ Exit codes: `0` clean, `1` warnings, `2` high risk, `3` the check could not run.
 - [[FAQ]] — is it a CVE scanner? does it support bun? why exit 3?
 - [[Roadmap]] — what is built and what comes next
 
-The full product brief and the multi-ecosystem design live in the repository
-under `docs/`.
+The product brief and the multi-ecosystem design are kept locally by the
+maintainer and are not published.
