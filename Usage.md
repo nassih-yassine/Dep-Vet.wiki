@@ -16,6 +16,10 @@ advisories, then applies local rules.
 Version ranges are rejected with guidance: pass an exact version or a dist-tag,
 not `^5.0.0`.
 
+If the current directory or a parent contains `package-lock.json`, its dependency
+names join the typosquat list, so a package one edit from something you already
+use is flagged. `--no-local` ignores it.
+
 ## Check a lockfile change
 
 ```sh

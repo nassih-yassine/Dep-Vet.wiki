@@ -17,10 +17,11 @@ source does not ship.
 ## Why your own lockfile is a candidate list
 
 A lockfile audit compares each added package with every name already in the
-base lockfile. `crossenv` arriving next to an installed `cross-env` is the
-attack this catches, and it needs no download ranking: the list of names you
-trust is already on disk. `dep-vet npm` has no tree to read and uses the seed
-list only.
+base lockfile. `dep-vet npm` does the same with the nearest `package-lock.json`,
+found by walking up from the current directory; `--no-local` turns that off.
+`crossenv` arriving next to an installed `cross-env` is the attack this catches,
+and it needs no download ranking: the list of names you trust is already on
+disk. Without any lockfile, the seed list stands alone.
 
 ## When the advisory list is partial
 
