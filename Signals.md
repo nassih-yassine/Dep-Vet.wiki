@@ -7,12 +7,20 @@ source does not ship.
 |---|---|---|
 | Advisories | High/Warn/Info from OSV | Known vulnerabilities for this exact version, one finding per advisory, linking to its OSV record and CVE aliases. If OSV is unreachable the report says so as an INFO finding instead of implying the package is clean. |
 | Install scripts | WARN, HIGH when combined | `preinstall`/`install`/`postinstall` run during `npm install`. Combined with a fresh package, an unexpected publisher, or a typosquat name, this is the shape of a supply-chain attack. |
-| Typosquat | HIGH at ≤1 edit or homoglyph, WARN at 2 | Levenshtein distance to a curated list of popular names, after folding lookalikes (`1`/`l`, `0`/`o`, `rn`/`m`). Names shorter than 4 characters are skipped to avoid noise. |
+| Typosquat | HIGH at ≤1 edit or homoglyph, WARN at 2 | Levenshtein distance to a curated list of popular names and, in a lockfile audit, to the names you already depend on. Lookalikes are folded (`1`/`l`, `0`/`o`, `rn`/`m`); names under 4 characters are skipped. A popular package is never flagged for resembling a nearby one, so `preact` next to `react` stays quiet. |
 | Fresh package | WARN | First publish less than 7 days ago: no track record to review. |
 | Fresh version | INFO | Old package, version published in the last week. |
 | Publisher not a maintainer | WARN | This version's publisher is absent from the current maintainer list — a proxy for ownership handoff. CI identities such as `GitHub Actions` and `[bot]` accounts are ignored. |
 | Deprecated | WARN | The registry carries a deprecation notice; the message is shown verbatim. |
 | No repository | INFO | No source repository declared, so the tarball cannot be traced to source. |
+
+## Why your own lockfile is a candidate list
+
+A lockfile audit compares each added package with every name already in the
+base lockfile. `crossenv` arriving next to an installed `cross-env` is the
+attack this catches, and it needs no download ranking: the list of names you
+trust is already on disk. `dep-vet npm` has no tree to read and uses the seed
+list only.
 
 ## When the advisory list is partial
 

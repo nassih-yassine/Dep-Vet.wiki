@@ -18,8 +18,8 @@ Built means merged to `main` and covered by tests.
 
 ## Next
 
-1. **Popular-name list from download counts** instead of the curated seed, which
-   is the current limit on typosquat accuracy.
+1. **Download-ranked seed** for `dep-vet npm`; lockfile checks already compare
+   against your own dependencies.
 2. **`.depvet.toml` allowlists**, with a reason required per entry.
 
 ## Designed, not started
