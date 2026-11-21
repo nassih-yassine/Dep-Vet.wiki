@@ -37,6 +37,8 @@ Gradle builds are audited through their lockfile, not their build scripts:
 ```sh
 dep-vet audit gradle.lockfile              # requires dependency locking
 dep-vet audit buildscript-gradle.lockfile
+
+dep-vet audit Pipfile.lock                 # Pipenv
 ```
 
 Vetting is read-only. `dep-vet` never installs the package, never writes a
