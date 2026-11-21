@@ -20,13 +20,14 @@ Built means merged to `main` and covered by tests.
   labelled `not checked`.
 - GitHub Actions: CI on every push, plus a reusable PR workflow that runs
   `lock` and keeps one sticky comment updated.
+- `dep-vet audit package-lock.json`: whole-tree audit, not just the diff.
 - Hermetic test suite: the end-to-end tests pass in a network namespace with
   only loopback.
 
 ## Next
 
-1. **Download-ranked seed** for `dep-vet npm`; lockfile checks already compare
-   against your own dependencies.
+1. **Download-ranked seed** for `dep-vet npm`; lockfile and audit checks
+   already compare against your own dependencies.
 2. **`.depvet.toml` allowlists**, with a reason required per entry.
 
 ## Designed, not started

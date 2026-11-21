@@ -56,6 +56,11 @@ never influences the exit code. A second ecosystem lands with its source; the
 Unix seconds. No I/O, no clock, no environment. Freshness rules are
 deterministic in tests because time is a parameter.
 
+**`audit` and `lock` share one loop.** `audit_packages` in `main.rs` owns the
+four-at-a-time batches, per-package validation, and error collection; `lock`
+feeds it the diff, `audit` feeds it the whole lockfile with an empty local
+typosquat list.
+
 **Two concurrency caps.** Advisory details fetch 8 at a time per package;
 lockfile audits run 4 packages at a time. Both batches join before the next
 starts, which keeps output order stable and keeps the burst of requests to OSV
