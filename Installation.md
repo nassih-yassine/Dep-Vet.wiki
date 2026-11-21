@@ -35,9 +35,11 @@ Responses are cached in SQLite so repeated runs are instant and offline-capable:
 Default location: `~/.cache/dep-vet/http-cache.db`, or `$XDG_CACHE_HOME/dep-vet`
 when that variable is set.
 
-A stale entry is used only when the network fails or the server returns 5xx. A
-`404` never falls back to a stale entry, because a deleted package must not look
-alive.
+Entries expire after 24 hours and are deleted after 30 days, so the database
+stays bounded. A stale entry is used when the network fails or the server
+returns 5xx or 429. A `404` never falls back to a stale entry, because a deleted
+package must not look alive. A cache written by an older schema is dropped, not
+misread.
 
 ## Registry overrides
 

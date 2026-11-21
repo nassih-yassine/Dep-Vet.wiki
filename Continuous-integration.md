@@ -31,8 +31,13 @@ There are no release binaries yet, so the action compiles dep-vet from source:
 roughly a minute and a half per run. Prebuilt binaries are the next roadmap
 item.
 
-Optional inputs: `lockfile` (default `package-lock.json`) and `base` (defaults
-to the pull request base branch).
+Optional inputs: `lockfile` (default `package-lock.json`), `base` (defaults to
+the pull request base branch), and `ref` (default `main`).
+
+**`uses:` pins the workflow file, not the binary.** The install step builds the
+`ref` input, so pass `ref: v0.1.0` once tags exist; otherwise a moving `main`
+runs as the tool. Very long reports are truncated in the comment (GitHub rejects
+bodies over 65,536 characters) and the full output always lands in the job log.
 
 ## Roll your own job
 
