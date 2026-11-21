@@ -77,8 +77,13 @@ dep-vet diff npm lodash@4.17.20 lodash@4.17.21
 
 Archives are extracted in memory under hard caps (25 MB compressed, 100 MB
 total, 10k entries, 5 MB/file); absolute paths, `..`, symlinks, and hardlinks
-are skipped. `present` provenance means an attestation exists, not that it was
-verified. Nothing is executed.
+are skipped. Nothing is executed.
+
+For npm, `inspect` also verifies the published Sigstore bundle offline against
+the trusted root embedded in the binary: DSSE signature, Fulcio chain, SCT,
+Rekor inclusion, and artifact binding. The report shows the signer identity
+and issuer, or why verification was not possible. Audits only report
+attestation presence and claims.
 
 ## What to do about a finding
 
