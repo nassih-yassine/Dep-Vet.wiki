@@ -4,43 +4,34 @@ Built means merged to `main` and covered by tests.
 
 ## Built
 
-- `dep-vet npm <name>[@version]` — registry metadata, install scripts,
-  typosquat, freshness, publisher, deprecation, repository.
-- OSV advisories for the exact version, hydrated per advisory, capped at 25.
-- Offline SQLite cache with 24h TTL and stale fallback on network/5xx only.
-- `dep-vet lock package-lock.json --base <ref>` — audit newly added
-  dependencies against a git revision, four packages at a time.
-- `--json` for both commands, with `verdict` and `exit_code` included.
-- PyPI: `dep-vet pypi <name>[==version]`, sdist-only build warning, yanked
-  releases, PyPI typosquat seed, OSV ecosystem `PyPI`.
-- crates.io: `dep-vet crates <name>[@version]`, owner list, publisher check,
-  yanked releases, crates typosquat seed, OSV ecosystem `crates.io`.
-- Go: `dep-vet go <module>[@version]`, deps.dev versions and publish times,
-  deprecation, module-path typosquat, OSV ecosystem `Go`; structural signals
-  labelled `not checked`.
-- GitHub Actions: CI on every push, plus a reusable PR workflow that runs
-  `lock` and keeps one sticky comment updated.
-- `dep-vet audit package-lock.json`: whole-tree audit, not just the diff.
-- Hermetic test suite: the end-to-end tests pass in a network namespace with
-  only loopback.
+- **Nine ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
+  Maven/AndroidX, and Composer, each with an honest `not_checked` list.
+- **Commands**: `npm`/`pypi`/`crates`/`go`/`jsr`/`gem`/`nuget`/`maven`/
+  `composer`, `audit`, `lock`, `watch`, `inspect`, `diff`, `guard`, `hook`,
+  and `mcp`.
+- **Lockfiles**: npm v2/v3, pnpm, yarn (classic and Berry), bun, Deno,
+  requirements, Pipfile.lock, Poetry, uv, Cargo.lock, go.mod, Gemfile.lock,
+  NuGet lock and packages.config, Composer, and gradle.lockfile.
+- **Release transitions**: dormant-then-published (INFO), install-script changes
+  (WARN/HIGH), added dependencies, publisher changes, release bursts (INFO),
+  repository changes (INFO), and dropped provenance (WARN).
+- **Archive inspection**: checksum verification, Sigstore verification for npm
+  (offline), 16 text rules, release diffs, bounded decompression, and partial
+  scan disclosure.
+- **Agent tools**: `guard`, a Claude Code PreToolUse hook with install/uninstall,
+  and a stdio MCP server.
+- **Reliability**: retries with backoff, a five-minute advisory TTL, a 24-hour
+  stale cap with disclosure, and a 3-OS test matrix.
 
 ## Next
 
-2. **Lockfiles for `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`, Poetry, uv.**
-
-## Designed, not started
-
-- **PyPI, crates.io, Go.** `Ecosystem` enum, `PackageSource` trait, and a
-  per-ecosystem `Profile` so a signal that does not exist is reported as not
-  checked. The full design is kept locally by the maintainer.
-- **Tree-wide advisories**: cover the installed graph, not just the package or
-  the diff.
-- **`deno.lock`** and other formats.
+1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
+2. SARIF and SBOM output for CI consumers.
+3. Publisher history beyond the immediately previous release.
+4. More ecosystem lockfiles (a Maven tree format where one exists).
 
 ## Not planned
 
-- A hosted service, accounts, or telemetry.
-- A risk score.
-- An LLM in the verdict.
-- Replacing Dependabot. dep-vet answers a different question at a different
-  moment.
+- A risk score. Scores hide evidence.
+- Executing package code to learn what it does.
+- Sending package names to anything but the public registries and OSV.
