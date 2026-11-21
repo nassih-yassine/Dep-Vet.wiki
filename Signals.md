@@ -12,7 +12,7 @@ source does not ship.
 | Fresh package | WARN | First publish less than 7 days ago: no track record to review. |
 | Fresh version | INFO | Old package, version published in the last week. |
 | Publisher not a maintainer | WARN | This version's publisher is absent from the current maintainer list — a proxy for ownership handoff. CI identities such as `GitHub Actions` and `[bot]` accounts are ignored. |
-| Deprecated | WARN | The registry carries a deprecation notice; the message is shown verbatim. |
+| Deprecated / yanked | WARN | The registry marks this version deprecated, or crates.io/ PyPI mark it yanked; the message is shown verbatim. |
 | No repository | INFO | No source repository declared, so the tarball cannot be traced to source. |
 
 ## Why your own lockfile is a candidate list
@@ -25,9 +25,11 @@ and it needs no download ranking: the list of names you trust is already on
 disk. Without any lockfile, the ecosystem's seed list stands alone: npm names for
 npm, PyPI names for PyPI.
 
-PyPI has no maintainer list or download figure in its JSON API. Those are
-reported as `not checked`, because a missing signal must never look like a
-clean one.
+PyPI has no maintainer list or download figure in its JSON API. crates.io has no
+file list, so `build.rs` cannot be seen. Those are reported as `not checked`,
+because a missing signal must never look like a clean one. If crates.io's owner
+endpoint fails, the report says "maintainer list unavailable" instead of
+implying the publisher matches.
 
 ## When the advisory list is partial
 

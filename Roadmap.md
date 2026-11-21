@@ -13,6 +13,8 @@ Built means merged to `main` and covered by tests.
 - `--json` for both commands, with `verdict` and `exit_code` included.
 - PyPI: `dep-vet pypi <name>[==version]`, sdist-only build warning, yanked
   releases, PyPI typosquat seed, OSV ecosystem `PyPI`.
+- crates.io: `dep-vet crates <name>[@version]`, owner list, publisher check,
+  yanked releases, crates typosquat seed, OSV ecosystem `crates.io`.
 - GitHub Actions: CI on every push, plus a reusable PR workflow that runs
   `lock` and keeps one sticky comment updated.
 - Hermetic test suite: the end-to-end tests pass in a network namespace with
