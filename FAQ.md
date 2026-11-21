@@ -6,15 +6,14 @@ this tarball run on my machine at all? `npm audit` answers "is an installed
 version vulnerable?" after the fact. dep-vet answers before install.
 
 **Does it support bun, pnpm, or yarn?**
-Partially, by accident of shared infrastructure: all three install from the same
-npm registry, so `dep-vet npm <pkg>` gives an accurate package-level answer for
-any of them. What does not exist yet is lockfile support for `bun.lock`,
-`pnpm-lock.yaml`, or `yarn.lock` — `dep-vet lock` reads `package-lock.json` only.
-Note that bun runs lifecycle scripts only for `trustedDependencies`, so a
-`postinstall` warning is true metadata but a smaller risk there than under npm.
+Yes. `dep-vet npm <pkg>` audits the package itself, and `audit`/`lock` parse
+`bun.lock`, `pnpm-lock.yaml`, and `yarn.lock` (classic and Berry). Note that bun
+runs lifecycle scripts only for `trustedDependencies`, so a `postinstall` warning
+is true metadata but a smaller risk there than under npm.
 
 **Does it support Python, Rust, or Go?**
-Not yet. npm only. PyPI, crates.io, and Go are designed but not built; see [[Roadmap]].
+Yes: PyPI, crates.io, Go modules, JSR, RubyGems, NuGet, Maven/AndroidX, and
+Composer are all audited, with per-ecosystem honest `not_checked` lists.
 
 **Why does an unknown subcommand exit 3 and not 2?**
 `2` means "high risk" in this contract. clap's own usage-error code is also `2`,
@@ -26,9 +25,11 @@ Scores hide evidence. Each finding stands alone and links to the record it came
 from, so a reviewer can check it in seconds.
 
 **What does it send to the network?**
-The package name and version you asked about, to the npm registry, the npm
-downloads API, and OSV. Nothing else. No telemetry, no account, no identifiers.
-Responses are cached locally in SQLite.
+The package name and version you asked about, to the ecosystem's public registry
+(npm, PyPI, crates.io, deps.dev, JSR, RubyGems, NuGet, Maven, Packagist), the npm
+downloads API, and OSV. Archive inspection fetches the release the registry
+names. Nothing else: no telemetry, no account, no identifiers. Responses are
+cached locally in SQLite.
 
 **Does it work offline?**
 With a warm cache, yes: a network failure falls back to stale entries. A `404`
@@ -45,5 +46,18 @@ an INFO finding rather than implying the package has no known vulnerabilities.
 Exit code is unaffected.
 
 **Can I allowlist a package?**
-`.depvet.toml` allowlists are planned, not implemented. Today, use the exit code
-and the JSON in your own wrapper.
+Yes: `.depvet.toml` has `[[allow]]` entries with a required reason, and
+`[inspect]` caps/rules. An allowed finding stays visible as `[ALLOWED]` and stops
+affecting the exit code.
+
+**Can it stop an AI agent from installing a bad package?**
+Partly. `guard` and the Claude Code hook vet the direct packages named in an
+install command; they catch hallucinated names and typosquats. They do not check
+transitive dependencies, and a hostile or prompt-injected agent can bypass the
+parser with absolute paths, `python -c`, or nested subprocesses. Treat it as
+advisory against a hostile agent and useful against an honest one.
+
+**What is the MCP server for?**
+`dep-vet mcp` exposes the same checks as tools over stdio, so an MCP client can
+ask for a package verdict, a command verdict, or a lockfile diff without shelling
+out. stdout is protocol-only; logs go to stderr.

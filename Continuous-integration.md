@@ -27,17 +27,20 @@ editing the previous comment instead of adding a new one on every push.
 | `2` high risk | fail |
 | `3` could not check | fail |
 
-The action downloads the prebuilt installer for `ref` (default `v0.8.0`), so a
+The action downloads the prebuilt installer for `ref` (default `v0.12.0`), so a
 run starts in seconds. When that ref has no release it falls back to compiling
-from source.
+from source; a `vX.Y.Z` ref uses `--tag`, other refs use `--branch`.
 
 Optional inputs: `lockfile` (default `package-lock.json`), `base` (defaults to
-the pull request base branch), and `ref` (default `v0.8.0`).
+the pull request base branch), and `ref` (default `v0.12.0`). They are passed to
+the script as quoted environment values, so paths with spaces work.
 
 **`uses:` pins the workflow file, not the binary.** The install step follows the
 `ref` input, so a moving `main` would run as the tool; keep `ref` on a tag you
 reviewed. Very long reports are truncated in the comment (GitHub rejects
-bodies over 65,536 characters) and the full output always lands in the job log.
+bodies over 65,536 characters); the full output always lands in the job log and
+the step summary. A read-only token (Dependabot or fork PRs) prints a warning
+and keeps the summary instead of failing the audit.
 
 ## Dogfooding
 
@@ -51,8 +54,8 @@ allowlisting it, and pinned legitimate neighbour names (`inotify`/`notify`,
 ## Weekly data refresh
 
 `.github/workflows/refresh-popular.yml` regenerates the download-ranked npm
-candidate list every Monday at 04:00 UTC, or on demand. It validates the data
-with `cargo test`, pushes a `bot/refresh-popular-npm` branch, opens or updates a
+candidate list every Monday at 04:00 UTC, or on demand. It refuses a diff over 200 lines or a seed that
+lost an `ANCHORS` entry, validates the data with `cargo test`, pushes a `bot/refresh-popular-npm` branch, opens or updates a
 PR, enables auto-merge, and approves the bot PR's parked CI run so the required
 check exists. The PR merges itself when the check is satisfied.
 
@@ -71,7 +74,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - run: cargo install --git https://github.com/nassih-yassine/Dep-Vet.git

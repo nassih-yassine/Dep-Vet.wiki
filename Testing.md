@@ -4,9 +4,12 @@
 cargo test                              # unit + end-to-end
 cargo test signals::                    # one module
 cargo test --test cli fresh_package     # one end-to-end case
-cargo clippy --all-targets -- -D warnings
+cargo clippy --locked --all-targets -- -D warnings
 cargo fmt --check
 ```
+
+The suite is 538 unit tests and 156 end-to-end tests. CI runs it on Ubuntu,
+macOS, and Windows; shell- and inotify-dependent tests are gated to Unix/Linux.
 
 ## Tests never touch the network
 
@@ -53,3 +56,20 @@ working tree, so an unformatted scratch edit blocks the push too.
 A bug starts with a failing test, watched failing, then a fix. The CI-publisher
 false positive on `express@5.3.0` and the empty-`parent()` crash in
 `lockfile::at_ref` both shipped that way.
+
+## Agent and MCP tests
+
+- The hook tests feed pinned PreToolUse JSON on stdin, assert the decision and
+  exit code, and cover typosquat/deny, clean/allow, WARN/ask, strict deny,
+  malformed input, non-Bash tools, a broken `.depvet.toml`, registry overrides,
+  a stalled registry (deadline), and a 70 KiB command (pipe drain).
+- MCP tests spawn the binary and speak newline-delimited JSON: initialize
+  negotiation, notifications without responses, oversized lines, the three
+  schemas, structured package verdicts, unchecked installs, path escape, and an
+  added lockfile package.
+- Settings tests merge into empty/existing files, are idempotent, preserve
+  unknown keys, refuse malformed JSON without writing, and uninstall only our
+  handler.
+
+`DEPVET_HOOK_TEST_BASE` is a debug-build-only seam so hook tests can point the
+child at the fake registry without weakening release binaries.
