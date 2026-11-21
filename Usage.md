@@ -64,8 +64,11 @@ Reads the lockfile now and the same file at the base revision, diffs
 - A version bump counts as new, because the new tarball has not been reviewed.
 - Unchanged packages are never fetched.
 - `--base` defaults to `main`.
-- The parser follows the file name: `package-lock.json` (v2/v3),
-  `requirements*.txt`, `Cargo.lock`, `go.mod`, `poetry.lock`, or `uv.lock`.
+- The parser follows the file name: `package-lock.json`, `pnpm-lock.yaml`,
+  `yarn.lock`, `bun.lock`, `deno.lock`, `requirements*.txt`, `Pipfile.lock`,
+  `poetry.lock`, `uv.lock`, `Cargo.lock`, `go.mod`, `Gemfile.lock`,
+  `packages.lock.json`, `packages.config`, `composer.lock`, or
+  `gradle.lockfile`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
 
 ## Inspect a release archive
@@ -84,6 +87,58 @@ the trusted root embedded in the binary: DSSE signature, Fulcio chain, SCT,
 Rekor inclusion, and artifact binding. The report shows the signer identity
 and issuer, or why verification was not possible. Audits only report
 attestation presence and claims.
+
+## Guard an install command
+
+```sh
+dep-vet guard --check -- npm i express
+dep-vet guard --check --json -- npm i -D expresss
+```
+
+The parser covers npm, pnpm, yarn, bun, npx/dlx/bunx, pip/uv/pipx/Poetry/Pipenv,
+cargo, go, gem/bundler, NuGet, and Composer. It splits on `&&`, `||`, `;`, `|`,
+newlines, comments, redirections, and background markers; follows one level of
+`sh -c` / `bash -lc`; and never invents a package from a URL, VCS spec, or path.
+
+Named packages are audited four at a time. Anything it cannot check — a bare
+`npm install`, a requirements file, a URL — is a note, and `guard` exits `3`
+rather than pretending the command is clean. A failed audit also exits `3`.
+
+## Claude Code hook
+
+```sh
+dep-vet hook install claude              # print the diff
+dep-vet hook install claude --write      # .claude/settings.json
+dep-vet hook install claude --user --write
+dep-vet hook uninstall claude --write
+```
+
+The handler matches `Bash`, uses the absolute binary path, and sets
+`timeout: 30` so dep-vet's internal 8-second budget fires first. HIGH denies,
+WARN asks (deny with `--strict`), clean allows silently, and an audit that cannot
+run allows unless `--strict`. The hook always exits `0` and prints one
+documented `hookSpecificOutput` object: Claude treats exit `2` as BLOCK while
+dep-vet uses it for HIGH.
+
+What it does not cover: transitive dependencies, a bare install, URLs, VCS/path
+specs, `$(...)`, `eval`, nested shells, `xargs`, absolute paths, or a hostile
+agent. An allow entry with a reason and removing the hook are the only bypasses.
+The child environment drops agent-settable registry/OSV bases and the cache
+bypass.
+
+## MCP server
+
+```sh
+dep-vet mcp                    # stdio JSON-RPC, one JSON object per line
+dep-vet mcp --print-config     # .mcp.json + claude mcp add line
+```
+
+Tools: `vet_package {ecosystem, name, version?}`, `vet_command {command}`, and
+`vet_lockfile_change {lockfile, base?}`. Calls return structured content plus a
+text summary; bad arguments and unknown tools are JSON-RPC errors, while a
+failed audit is an `isError` result. stdout carries only MCP messages.
+Lockfiles must resolve under the server's working directory, commands are capped
+at 64 KiB, and outputs are capped. The base ref defaults to `HEAD`.
 
 ## What to do about a finding
 
@@ -121,6 +176,7 @@ id is a configuration error (exit `3`).
 ```sh
 dep-vet audit package-lock.json      # npm
 dep-vet audit requirements.txt       # PyPI, exact pins only
+dep-vet audit Pipfile.lock           # PyPI via Pipenv
 dep-vet audit poetry.lock            # PyPI via Poetry
 dep-vet audit uv.lock                # PyPI via uv
 dep-vet audit Cargo.lock             # crates.io
@@ -128,7 +184,12 @@ dep-vet audit go.mod                 # Go
 dep-vet audit bun.lock               # Bun
 dep-vet audit pnpm-lock.yaml         # pnpm
 dep-vet audit yarn.lock              # Yarn classic and Berry
-dep-vet audit deno.lock              # Deno (npm entries; JSR noted)
+dep-vet audit deno.lock              # Deno (npm and JSR entries)
+dep-vet audit Gemfile.lock           # RubyGems
+dep-vet audit packages.lock.json     # NuGet
+dep-vet audit packages.config        # legacy NuGet
+dep-vet audit composer.lock          # Composer
+dep-vet audit gradle.lockfile        # Gradle dependency locking
 ```
 
 Vets every package the lockfile installs and reports the worst verdict. A cold
@@ -139,6 +200,7 @@ Exits `3` if any package could not be checked.
 |---|---|---|
 | `package-lock.json` v2/v3 | every `node_modules` entry | v1 lockfiles |
 | `requirements*.txt` | `name==version`, extras stripped | unpinned lines, URLs, `-r`/`-e` |
+| `Pipfile.lock` | `default` and `develop` pins | path/git/URL entries, `*` versions |
 | `poetry.lock` | PyPI packages | git/path/URL sources |
 | `uv.lock` | PyPI packages, editable entries ignored | git/URL sources |
 | `bun.lock` | `packages` tuples (JSONC) | unreadable entries |
@@ -151,6 +213,9 @@ Exits `3` if any package could not be checked.
 | `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
 | `gradle.lockfile` | `group:artifact:version` lines, including `buildscript-`/`settings-` variants | unlocked configurations; Gradle without dependency locking |
 | `Cargo.lock` | registry packages | git dependencies |
+| `packages.config` | `<package id version />` elements | elements without a version |
+| `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
+| `gradle.lockfile` | `group:artifact:version`, including buildscript/settings variants | unlocked configurations |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 
 Typosquat comparison uses the seed list for a whole tree, because every
@@ -181,18 +246,24 @@ scanner broke or was called wrong". clap's own usage-error code is `2`, which
 would read as high risk, so parse failures are remapped to `3`; `--help` and
 `--version` still exit `0`.
 
+`guard` uses the same codes. The Claude hook never exposes them: it maps `2` to
+deny, `1` to ask, and `3` to allow (or deny under `--strict`), always exiting
+`0`.
+
 ## JSON output
 
 ```sh
 dep-vet npm crossenv --json
 dep-vet lock package-lock.json --base main --json
 dep-vet audit package-lock.json --json
+dep-vet guard --check --json -- npm i express
 ```
 
 Timestamps are Unix seconds. `verdict` and `exit_code` are derived from the
 findings, so consumers do not have to re-implement the severity rules. `lock`
 adds `lockfile`, `base`, `new_packages`, and `errors`; `audit` adds `lockfile`,
-`packages`, and `errors`. `not_checked` lists signals an ecosystem cannot
+`packages`, and `errors`; `guard` adds the intents, packages, notes, and errors.
+MCP returns the same structures as `structuredContent`. `not_checked` lists signals an ecosystem cannot
 provide and is omitted when everything ran.
 
 ## Color

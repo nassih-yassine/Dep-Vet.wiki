@@ -62,3 +62,46 @@ identities are excluded.
 There is no 0–100 number. Each finding stands alone with its evidence, and the
 verdict is the worst finding's severity. False positives destroy trust faster
 than misses, so the rule set stays small and loud.
+
+## Release transitions
+
+A compromised package rarely arrives as a new name. These compare the audited
+version with the previous release:
+
+- **Dormant then published** (INFO) — a release in the last 30 days after at
+  least a year of silence.
+- **Install scripts changed** (WARN) — the npm hook command differs from the
+  previous release. A changed command that fetches or decodes code is HIGH.
+- **Dependencies added** (INFO, WARN when a name resembles a seed package).
+- **Publisher changed** (INFO) — a different existing maintainer shipped this
+  version. A new account is the stronger WARN.
+- **Release burst** (INFO) — five or more releases inside 30 days on a package
+  with history.
+- **Repository changed** (INFO) — the source URL differs from the previous
+  release.
+- **Provenance dropped** (WARN) — the previous release carried an attestation,
+  this one does not.
+
+## Archive inspection and provenance
+
+`inspect` adds rules for JS, Python, shell, Rust `build.rs`, Go, and PHP: lone
+API matches are WARN, while network plus credential access or an encoded payload
+passed to `eval` is HIGH. Comments are stripped per language, string and regex
+literals are respected, and source files are scanned even with invalid UTF-8.
+
+Caps are part of the report, not silent: a size-cap or entry-cap stop is
+`archive-partially-scanned` (WARN when code was skipped), and a gzip/zip stream
+over 200 MB compressed output is HIGH `archive-decompression-bomb`.
+
+For npm, audits compare the attestation subject with the tarball checksum and
+report the SLSA builder/source as claimed. `inspect npm` verifies the Sigstore
+bundle offline against the embedded trusted root (DSSE signature, Fulcio chain,
+SCT, Rekor inclusion, artifact binding). `present` elsewhere means presence, not
+verification.
+
+## Advisory freshness
+
+Advisories use a five-minute TTL. On a transient failure, cached advisories may
+be served for up to 24 hours, and the report adds INFO `advisories-stale` with
+the oldest age used; older answers are refused and become "advisory check
+unavailable". The advisory base follows `DEPVET_OSV_BASE`.
