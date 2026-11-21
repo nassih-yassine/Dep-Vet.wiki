@@ -26,8 +26,6 @@ Built means merged to `main` and covered by tests.
 
 ## Next
 
-1. **Download-ranked seed** for `dep-vet npm`; lockfile and audit checks
-   already compare against your own dependencies.
 2. **Lockfiles for `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`, Poetry, uv.**
 
 ## Designed, not started
