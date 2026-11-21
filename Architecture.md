@@ -38,6 +38,15 @@ CLI (clap)
 | `src/branding.rs` | the wordmark, help header |
 | `src/main.rs` | wiring, color choice, exit codes |
 
+## Ecosystems and honest absences
+
+`Ecosystem` names the ecosystem in reports and OSV queries instead of a string
+literal, and one variant exists today: npm. `Profile` lists which signals an
+ecosystem can support. A disabled signal produces no finding, appears as
+`not_checked` in the human report and JSON (omitted when everything ran), and
+never influences the exit code. A second ecosystem lands with its source; the
+`PackageSource` trait is deferred until that second implementation exists.
+
 ## Decisions worth knowing
 
 **Signals are pure.** `signals.rs` takes `PackageMeta`, advisories, and `now` as
