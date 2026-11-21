@@ -71,6 +71,7 @@ dep-vet audit go.mod                 # Go
 dep-vet audit bun.lock               # Bun
 dep-vet audit pnpm-lock.yaml         # pnpm
 dep-vet audit yarn.lock              # Yarn classic and Berry
+dep-vet audit deno.lock              # Deno (npm entries; JSR noted)
 ```
 
 Vets every package the lockfile installs and reports the worst verdict. A cold
@@ -86,6 +87,7 @@ Exits `3` if any package could not be checked.
 | `bun.lock` | `packages` tuples (JSONC) | unreadable entries |
 | `pnpm-lock.yaml` | v5/v6/v9 keys, peer suffixes stripped | unrecognized keys |
 | `yarn.lock` | classic and Berry entries | entries without a version; workspace links ignored |
+| `deno.lock` | npm entries | JSR packages, noted without failing |
 | `Cargo.lock` | registry packages | git dependencies |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 
