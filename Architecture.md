@@ -26,6 +26,7 @@ CLI (clap)
 |---|---|
 | `src/cli.rs` | clap surface |
 | `src/model.rs` | `PackageSpec`, `Severity`, `Finding`, `PackageReport`, `LockReport` |
+| `src/allowlist.rs` | `.depvet.toml` parsing and finding downgrades |
 | `src/lockfile.rs` | `package-lock.json` v2/v3 parsing, flat diff, `git show` access |
 | `src/registry.rs` | npm packument fetch + parsing, download counts, repo URL normalization |
 | `src/pypi.rs` | PyPI JSON API, version resolution, sdist-only detection, yanked releases |

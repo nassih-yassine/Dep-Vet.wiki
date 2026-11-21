@@ -44,6 +44,21 @@ Reads the lockfile now and the same file at the base revision, diffs
   `requirements*.txt`, `Cargo.lock`, `go.mod`, `poetry.lock`, or `uv.lock`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
 
+## Allowlists
+
+```toml
+# .depvet.toml
+[[allow]]
+package = "crossenv"
+finding = "typosquat"   # optional; omit to allow every finding
+reason = "internal fork, reviewed 2026-11"
+```
+
+The nearest `.depvet.toml` walking up is used, or the file passed to `--config`.
+An allowed finding stays in the report as `[ALLOWED]` with its reason and
+evidence, and stops affecting the exit code. A missing reason or unknown finding
+id is a configuration error (exit `3`).
+
 ## Audit an installed tree
 
 ```sh
