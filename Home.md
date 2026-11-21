@@ -43,6 +43,7 @@ dep-vet gem rack                           # and for RubyGems
 dep-vet nuget Newtonsoft.Json              # and for NuGet
 dep-vet maven org.slf4j:slf4j-api          # and for Maven
 dep-vet composer monolog/monolog           # and for Composer
+dep-vet audit gradle.lockfile              # Gradle dependency locking
 dep-vet lock package-lock.json --base main # before merging a lockfile change
 dep-vet npm crossenv --json                # for CI
 ```

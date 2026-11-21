@@ -32,6 +32,13 @@ dep-vet composer monolog/monolog           # Packagist
 dep-vet composer monolog/monolog@3.13.0    # exact version
 ```
 
+Gradle builds are audited through their lockfile, not their build scripts:
+
+```sh
+dep-vet audit gradle.lockfile              # requires dependency locking
+dep-vet audit buildscript-gradle.lockfile
+```
+
 Vetting is read-only. `dep-vet` never installs the package, never writes a
 lockfile, and never executes package code. It only reads registry metadata and
 advisories, then applies local rules.
@@ -106,6 +113,7 @@ Exits `3` if any package could not be checked.
 | `Gemfile.lock` | remote `GEM` specs | `PATH`/`GIT` sections; yanked versions are absent from the API |
 | `packages.lock.json` | resolved dependencies per target framework | unresolved entries; project references |
 | `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
+| `gradle.lockfile` | `group:artifact:version` lines, including `buildscript-`/`settings-` variants | unlocked configurations; Gradle without dependency locking |
 | `Cargo.lock` | registry packages | git dependencies |
 | `go.mod` | `require` entries | unreadable lines; `replace` ignored |
 
