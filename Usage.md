@@ -114,6 +114,7 @@ Exits `3` if any package could not be checked.
 | `deno.lock` | npm and JSR entries | JSR advisories, which OSV does not publish |
 | `Gemfile.lock` | remote `GEM` specs | `PATH`/`GIT` sections; yanked versions are absent from the API |
 | `packages.lock.json` | resolved dependencies per target framework | unresolved entries; project references |
+| `packages.config` | `<package id version />` elements | elements without a version; unrelated XML |
 | `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
 | `gradle.lockfile` | `group:artifact:version` lines, including `buildscript-`/`settings-` variants | unlocked configurations; Gradle without dependency locking |
 | `Cargo.lock` | registry packages | git dependencies |
