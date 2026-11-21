@@ -3,10 +3,18 @@
 ## Check one package
 
 ```sh
-dep-vet npm express              # latest
+dep-vet npm express              # npm, latest
 dep-vet npm express@5.3.0        # exact version
-dep-vet npm express@next         # dist-tag
 dep-vet npm @types/node          # scoped names
+
+dep-vet pypi requests              # PyPI
+dep-vet pypi requests==2.31.0      # exact version, extras are dropped
+
+dep-vet crates serde               # crates.io
+dep-vet crates serde@1.0.229       # exact version
+
+dep-vet go github.com/gin-gonic/gin        # Go module
+dep-vet go github.com/gin-gonic/gin@v1.9.1 # exact version
 ```
 
 Vetting is read-only. `dep-vet` never installs the package, never writes a
@@ -14,27 +22,54 @@ lockfile, and never executes package code. It only reads registry metadata and
 advisories, then applies local rules.
 
 Version ranges are rejected with guidance: pass an exact version or a dist-tag,
-not `^5.0.0`.
+not `^5.0.0`. Go accepts pseudo-versions and `/v2` suffixes.
 
-If the current directory or a parent contains `package-lock.json`, its dependency
-names join the typosquat list, so a package one edit from something you already
-use is flagged. `--no-local` ignores it.
+For npm, if the current directory or a parent contains `package-lock.json`, its
+dependency names join the typosquat list, so a package one edit from something
+you already use is flagged. `--no-local` ignores it.
 
-## Check a lockfile change
+## Audit a lockfile change
 
 ```sh
 dep-vet lock package-lock.json --base main
 ```
 
-It reads the lockfile now and the same file at the base revision, diffs
-`name@version` pairs, and vets every package the change adds. Consequences:
+Reads the lockfile now and the same file at the base revision, diffs
+`name@version` pairs, and vets every package the change adds.
 
 - A version bump counts as new, because the new tarball has not been reviewed.
 - Unchanged packages are never fetched.
 - `--base` defaults to `main`.
 - The parser follows the file name: `package-lock.json` (v2/v3),
-  `requirements*.txt`, `Cargo.lock`, or `go.mod`.
+  `requirements*.txt`, `Cargo.lock`, `go.mod`, `poetry.lock`, or `uv.lock`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
+
+## Audit an installed tree
+
+```sh
+dep-vet audit package-lock.json      # npm
+dep-vet audit requirements.txt       # PyPI, exact pins only
+dep-vet audit poetry.lock            # PyPI via Poetry
+dep-vet audit uv.lock                # PyPI via uv
+dep-vet audit Cargo.lock             # crates.io
+dep-vet audit go.mod                 # Go
+```
+
+Vets every package the lockfile installs and reports the worst verdict. A cold
+run costs one audit per package, four at a time; warm caches make it instant.
+Exits `3` if any package could not be checked.
+
+| File | Audited | Counts as incomplete |
+|---|---|---|
+| `package-lock.json` v2/v3 | every `node_modules` entry | v1 lockfiles |
+| `requirements*.txt` | `name==version`, extras stripped | unpinned lines, URLs, `-r`/`-e` |
+| `poetry.lock` | PyPI packages | git/path/URL sources |
+| `uv.lock` | PyPI packages, editable entries ignored | git/URL sources |
+| `Cargo.lock` | registry packages | git dependencies |
+| `go.mod` | `require` entries | unreadable lines; `replace` ignored |
+
+Typosquat comparison uses the seed list for a whole tree, because every
+dependency would resemble some other dependency.
 
 ## Exit codes
 
@@ -55,49 +90,16 @@ would read as high risk, so parse failures are remapped to `3`; `--help` and
 ```sh
 dep-vet npm crossenv --json
 dep-vet lock package-lock.json --base main --json
+dep-vet audit package-lock.json --json
 ```
 
 Timestamps are Unix seconds. `verdict` and `exit_code` are derived from the
-findings, so consumers do not re-implement severity rules.
-
-```json
-{
-  "ecosystem": "npm",
-  "name": "crossenv",
-  "version": "0.0.2-security",
-  "findings": [
-    {
-      "id": "typosquat",
-      "severity": "high",
-      "title": "name is close to a popular package",
-      "detail": "'crossenv' is 1 edit(s) away from the popular package 'cross-env'",
-      "evidence": [
-        {
-          "label": "popular package",
-          "value": "cross-env",
-          "url": "https://www.npmjs.com/package/cross-env"
-        }
-      ]
-    }
-  ],
-  "verdict": "high",
-  "exit_code": 2
-}
-```
-
-The lockfile variant adds `lockfile`, `base`, `new_packages`, and `errors`.
-
-`hidden_advisories` is non-zero when the advisory list was truncated at the
-25-per-package cap; the report also carries an INFO finding saying so.
+findings, so consumers do not have to re-implement the severity rules. `lock`
+adds `lockfile`, `base`, `new_packages`, and `errors`; `audit` adds `lockfile`,
+`packages`, and `errors`. `not_checked` lists signals an ecosystem cannot
+provide and is omitted when everything ran.
 
 ## Color
 
-Color is enabled only on a terminal. `--no-color` and `NO_COLOR` turn it off,
-`FORCE_COLOR` turns it on. The wordmark prints only on a terminal; JSON and
-piped output never contain it.
-
-## Bypassing the cache
-
-```sh
-dep-vet npm express --no-cache
-```
+Color is on for a terminal only. `--no-color` and `NO_COLOR` turn it off;
+`FORCE_COLOR` turns it on.
