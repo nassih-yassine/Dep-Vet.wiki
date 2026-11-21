@@ -33,7 +33,7 @@ It reads the lockfile now and the same file at the base revision, diffs
 - Unchanged packages are never fetched.
 - `--base` defaults to `main`.
 - The parser follows the file name: `package-lock.json` (v2/v3),
-  `requirements*.txt`, `Cargo.lock`, or `go.mod`.')
+  `requirements*.txt`, `Cargo.lock`, or `go.mod`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
 
 ## Exit codes
