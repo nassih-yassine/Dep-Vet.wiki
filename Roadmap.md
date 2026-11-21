@@ -15,6 +15,9 @@ Built means merged to `main` and covered by tests.
   releases, PyPI typosquat seed, OSV ecosystem `PyPI`.
 - crates.io: `dep-vet crates <name>[@version]`, owner list, publisher check,
   yanked releases, crates typosquat seed, OSV ecosystem `crates.io`.
+- Go: `dep-vet go <module>[@version]`, deps.dev versions and publish times,
+  deprecation, module-path typosquat, OSV ecosystem `Go`; structural signals
+  labelled `not checked`.
 - GitHub Actions: CI on every push, plus a reusable PR workflow that runs
   `lock` and keeps one sticky comment updated.
 - Hermetic test suite: the end-to-end tests pass in a network namespace with
@@ -33,7 +36,8 @@ Built means merged to `main` and covered by tests.
   checked. The full design is kept locally by the maintainer.
 - **Tree-wide advisories**: cover the installed graph, not just the package or
   the diff.
-- **Non-npm lockfiles**: `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`.
+- **Non-npm lockfiles**: `requirements.txt`, `Cargo.lock`, `go.mod`,
+  `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`.
 
 ## Not planned
 

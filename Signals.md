@@ -26,7 +26,8 @@ disk. Without any lockfile, the ecosystem's seed list stands alone: npm names fo
 npm, PyPI names for PyPI.
 
 PyPI has no maintainer list or download figure in its JSON API. crates.io has no
-file list, so `build.rs` cannot be seen. Those are reported as `not checked`,
+file list, so `build.rs` cannot be seen. Go modules have no execution, owners,
+downloads, or repository in the index. Those are reported as `not checked`,
 because a missing signal must never look like a clean one. If crates.io's owner
 endpoint fails, the report says "maintainer list unavailable" instead of
 implying the publisher matches.

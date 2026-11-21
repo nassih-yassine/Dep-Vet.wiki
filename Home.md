@@ -6,7 +6,7 @@
 advisories, then answers the question you actually have at that moment: what
 will this package do when it runs on my machine?
 
-It covers npm, PyPI, and crates.io: install-time execution, name proximity to packages you
+It covers npm, PyPI, crates.io, and Go modules: install-time execution, name proximity to packages you
 trust, package age, who published the version you are about to install, known
 advisories, and deprecation — each finding linked to the raw evidence it came
 from. No account,
@@ -37,6 +37,7 @@ cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
 dep-vet npm express@5.3.0                  # before adding a package
 dep-vet pypi requests==2.31.0              # same check for PyPI
 dep-vet crates serde@1.0.229               # and for crates.io
+dep-vet go github.com/gin-gonic/gin        # and for Go modules
 dep-vet lock package-lock.json --base main # before merging a lockfile change
 dep-vet npm crossenv --json                # for CI
 ```
