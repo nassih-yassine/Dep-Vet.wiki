@@ -34,6 +34,7 @@ CLI (clap)
 | `src/go.rs` | deps.dev Go module index, versions, publish times, deprecation |
 | `src/jsr.rs` | JSR meta/package APIs, repository, archived flag |
 | `src/rubygems.rs` | RubyGems versions, timestamps, source URL, yank flag |
+| `src/nuget.rs` | NuGet flat container, registration pages, times, deprecation |
 | `src/osv.rs` | advisory IDs, per-advisory detail fetch, severity mapping |
 | `src/http.rs` | one agent, 64 MB body limit, cache read/write policy |
 | `src/cache.rs` | SQLite cache: TTL, stale fallback |
@@ -47,8 +48,8 @@ CLI (clap)
 ## Ecosystems and honest absences
 
 `Ecosystem` names the ecosystem in reports and OSV queries instead of a string
-literal, and six variants exist today: npm, PyPI, crates.io, Go, JSR, and
-RubyGems. `Profile` lists which signals an
+literal, and seven variants exist today: npm, PyPI, crates.io, Go, JSR,
+RubyGems, and NuGet. `Profile` lists which signals an
 ecosystem can support. A disabled signal produces no finding, appears as
 `not_checked` in the human report and JSON (omitted when everything ran), and
 never influences the exit code. A second ecosystem lands with its source; the
