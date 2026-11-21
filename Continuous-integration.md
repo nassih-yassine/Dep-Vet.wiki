@@ -39,6 +39,15 @@ the pull request base branch), and `ref` (default `v0.2.0`).
 reviewed. Very long reports are truncated in the comment (GitHub rejects
 bodies over 65,536 characters) and the full output always lands in the job log.
 
+## Dogfooding
+
+CI also runs `dep-vet audit Cargo.lock` on dep-vet itself. Any finding, warnings
+included, fails the build. Real risks get fixed or recorded in `.depvet.toml`
+with a reason; false positives get a rule fix and a regression test. That job
+replaced an unmaintained transitive dependency (`unsafe-libyaml`) rather than
+allowlisting it, and pinned legitimate neighbour names (`inotify`/`notify`,
+`rustix`/`rustls`, `shlex`/`sqlx`).
+
 ## Weekly data refresh
 
 `.github/workflows/refresh-popular.yml` regenerates the download-ranked npm
