@@ -1,0 +1,12 @@
+- [[Home]]
+- **Using dep-vet**
+  - [[Installation]]
+  - [[Usage]]
+  - [[Signals]]
+  - [[Continuous integration]]
+- **Inside**
+  - [[Architecture]]
+  - [[Testing]]
+- **Elsewhere**
+  - [[FAQ]]
+  - [[Roadmap]]

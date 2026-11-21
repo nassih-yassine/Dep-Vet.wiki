@@ -1,1 +1,53 @@
-Welcome to the Dep-Vet wiki!
+# Welcome to the Dep-Vet wiki!
+
+**`dep-vet` checks a package's risk before it enters your lockfile.**
+
+`npm install` runs code. `dep-vet` reads public registry metadata and OSV
+advisories, then answers the question you actually have at that moment: what
+will this package do when it runs on my machine?
+
+It reports install-time execution, name proximity to popular packages, package
+age, who published the version you are about to install, known advisories, and
+deprecation — each finding linked to the raw evidence it came from. No account,
+no API key, no telemetry, no risk score.
+
+```console
+$ dep-vet npm crossenv
+npm/crossenv@0.0.2-security
+
+  verdict      HIGH (exit 2)
+  first seen   2017-07-19
+  downloads    2,039/week
+
+  [HIGH]  name is close to a popular package
+        'crossenv' is 1 edit(s) away from the popular package 'cross-env'
+        -> https://www.npmjs.com/package/cross-env
+
+  [HIGH]  GHSA-c2m4-w5hm-vqjw affects this version
+        crossenv is malware
+        -> https://osv.dev/vulnerability/GHSA-c2m4-w5hm-vqjw
+```
+
+## Quick start
+
+```sh
+cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
+
+dep-vet npm express@5.3.0                  # before adding a package
+dep-vet lock package-lock.json --base main # before merging a lockfile change
+dep-vet npm crossenv --json                # for CI
+```
+
+Exit codes: `0` clean, `1` warnings, `2` high risk, `3` the check could not run.
+
+## Where to go next
+
+- [[Installation]] — build from source, prebuilt binaries, cache location
+- [[Usage]] — every command, every flag, JSON output
+- [[Signals]] — what each finding means and when it escalates
+- [[Architecture]] — how the code is organized and why
+- [[FAQ]] — is it a CVE scanner? does it support bun? why exit 3?
+- [[Roadmap]] — what is built and what comes next
+
+The full product brief and the multi-ecosystem design live in the repository
+under `docs/`.
