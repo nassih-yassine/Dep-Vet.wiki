@@ -27,12 +27,12 @@ editing the previous comment instead of adding a new one on every push.
 | `2` high risk | fail |
 | `3` could not check | fail |
 
-The action downloads the prebuilt installer for `ref` (default `v0.5.0`), so a
+The action downloads the prebuilt installer for `ref` (default `v0.6.0`), so a
 run starts in seconds. When that ref has no release it falls back to compiling
 from source.
 
 Optional inputs: `lockfile` (default `package-lock.json`), `base` (defaults to
-the pull request base branch), and `ref` (default `v0.5.0`).
+the pull request base branch), and `ref` (default `v0.6.0`).
 
 **`uses:` pins the workflow file, not the binary.** The install step follows the
 `ref` input, so a moving `main` would run as the tool; keep `ref` on a tag you
