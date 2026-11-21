@@ -68,6 +68,22 @@ Reads the lockfile now and the same file at the base revision, diffs
   `requirements*.txt`, `Cargo.lock`, `go.mod`, `poetry.lock`, or `uv.lock`.
 - If any added package cannot be fetched, the report lists it and exits `3`.
 
+## What to do about a finding
+
+Reports with advisories end with the fix, not just the problem:
+
+```console
+  what to do
+
+    guzzlehttp/guzzle 7.9.2    → 7.14.2   fixes GHSA-94pj-82f3-465w, ... (+6)
+    crossenv 0.0.2-security    → cross-env
+```
+
+`fixed in` is what OSV says fixes the advisory. If no fix was published it says
+so; if OSV would not return the advisory details it says `fix unknown`. The
+`newest` line is a separate hint and never claims the new version is safe.
+Advice never changes the verdict or the exit code.
+
 ## Allowlists
 
 ```toml
