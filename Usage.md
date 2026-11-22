@@ -267,11 +267,11 @@ Archive caps live in the same file:
 
 ```toml
 [inspect]
-max_download_mb = 25       # default; max 4096
-max_total_mb = 100         # max 8192
+max_download_mb = 25       # default; max 1024
+max_total_mb = 100         # max 1024
 max_entries = 10000        # max 1,000,000
-max_file_mb = 5            # max 4096
-max_decompressed_mb = 200  # max 16384
+max_file_mb = 5            # max 512
+max_decompressed_mb = 200  # max 2048
 disabled_rules = ["PY-IMPORT-001"]
 ```
 

@@ -8,7 +8,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-The suite is 587 unit tests and 198 end-to-end tests. CI runs it on Ubuntu,
+The suite is 587 unit tests and 199 end-to-end tests. CI runs it on Ubuntu,
 macOS, and Windows; shell- and inotify-dependent tests are gated to Unix/Linux.
 
 ## Tests never touch the network

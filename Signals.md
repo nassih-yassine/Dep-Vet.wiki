@@ -54,8 +54,8 @@ Registry JSON can point at any URL, so archive and provenance fetches are
 validated: https, ecosystem host allowlist, no credentials/non-default ports,
 public IP literals only, and a DNS answer filter before connect. NAT64,
 IPv4-compatible, and 6to4 addresses inherit their embedded IPv4 verdict; Teredo,
-discard-only, documentation, loopback, RFC 1918, link-local, CGNAT, and ULA
-ranges are refused. Archive redirects are manual, capped at three, and cannot
+discard-only, documentation, loopback, RFC 1918, link-local, CGNAT, ULA, local-use NAT64,
+benchmarking, ORCHID, SRv6, and deprecated 6to4-relay ranges are refused. Archive redirects are manual, capped at three, and cannot
 downgrade https to http. Composer code hosts require the package's declared
 source URL only: outside Packagist, the dist host must be in the fixed
 GitHub/GitLab/Bitbucket set and the source must name the same provider, with
