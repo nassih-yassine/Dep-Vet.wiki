@@ -342,6 +342,43 @@ debounced (300 ms), so one edit produces one rerun. `Ctrl-C` stops it; without a
 argument it watches the nearest `package-lock.json`. Any supported lockfile
 works.
 
+## Scope and limits
+
+- **Nine ecosystems, uneven signals.** JSR has no advisory source; RubyGems has
+  no owner list, downloads, or install-time files; NuGet and Maven expose no
+  owners, downloads, or repository; Google Maven has no publish timestamps;
+  Composer has no install-time file list or weekly downloads. Missing signals
+  are `not checked`, never clean.
+- **Audit/lock transitions are metadata only.** `inspect` and `diff` do unpack
+  and scan archives. History is fetched only for releases from the last 30 days.
+- **Provenance is presence, verification, and opt-in policy.** `present` never
+  means verified. `inspect npm` verifies offline; `[trusted_publishers]` can
+  judge the verified signer. `require_attestation` makes a missing attestation
+  a `PROVENANCE-TRUST-001` warning.
+- **Diff combines content and trust.** It compares files, rule hits, parsed
+  install hooks, npm publisher, provenance/signer changes, declared
+  dependencies, checksums, and new/resolved advisories. It does not decompile
+  binaries; added binaries are INFO and are not scanned.
+- **Archive inspection never executes code.** It downloads, verifies, extracts
+  in memory, and reads text. Nothing is written outside the process.
+- **SBOM is inventory, not license compliance.** CycloneDX/SPDX use lockfile
+  data only; missing licenses, downloads, and provenance stay absent or
+  `NOASSERTION`.
+- **Composer source ownership is only archive-checked.** The registry's
+  `source.url` claim is untrusted; the archive's `composer.json` name must match
+  the package. A public fork with the same name can still pass.
+- **Agent hooks are advisory.** Direct packages only; transitive dependencies,
+  bare installs, URLs, `eval`, nested shells, and absolute paths are outside the
+  parser's guarantee, and a hostile agent can bypass it.
+- **MCP inputs are untrusted.** JSON-RPC 2.0 is required, specs are validated,
+  commands and output are capped, and lockfiles must stay under the server's
+  working directory.
+- **Advice is a pointer.** `fixed in` comes from OSV; `newest` may be breaking
+  or still vulnerable. dep-vet never upgrades or tests anything.
+- No LLM in the verdict, no risk score, no hosted service, no accounts.
+- SBOM and SARIF are outputs, not a replacement for Dependabot or a license
+  scanner.
+
 ## Exit codes
 
 | Code | Meaning |
