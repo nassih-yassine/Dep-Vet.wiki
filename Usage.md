@@ -263,6 +263,22 @@ An allowed finding stays in the report as `[ALLOWED]` with its reason and
 evidence, and stops affecting the exit code. A missing reason or unknown finding
 id is a configuration error (exit `3`).
 
+Archive caps live in the same file:
+
+```toml
+[inspect]
+max_download_mb = 25       # default; max 4096
+max_total_mb = 100         # max 8192
+max_entries = 10000        # max 1,000,000
+max_file_mb = 5            # max 4096
+max_decompressed_mb = 200  # max 16384
+disabled_rules = ["PY-IMPORT-001"]
+```
+
+Caps must be positive and at most their maximum. Values are validated and
+converted with overflow-safe arithmetic at parse time; an oversized number is a
+configuration error, not a wrapped limit.
+
 ## Audit an installed tree
 
 ```sh
