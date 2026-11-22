@@ -7,9 +7,8 @@ One binary, one report shape, one exit-code contract.
   <img alt="How dep-vet works: callers reach dep-vet, which queries registries and OSV and returns evidence with a verdict" src="images/architecture.png" width="100%">
 </picture>
 
-Diagram made with [stack-diagram](https://github.com/caru-ini/stack-diagram).
-`inspect` adds the archive download and Sigstore verification step on top of the
-metadata path shown here.
+`inspect` adds the archive download and Sigstore verification step on top of
+the metadata path shown here.
 
 ## Commands
 
