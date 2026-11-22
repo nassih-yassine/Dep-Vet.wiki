@@ -221,8 +221,12 @@ dep-vet mcp                    # stdio JSON-RPC, one JSON object per line
 dep-vet mcp --print-config     # .mcp.json + claude mcp add line
 ```
 
-Tools: `vet_package {ecosystem, name, version?}`, `vet_command {command}`, and
-`vet_lockfile_change {lockfile, base?}`. Calls return structured content plus a
+Requests must be JSON-RPC 2.0 objects with a string method and a string,
+number, or null id; notifications get no response, invalid requests get
+`-32600`, and batch arrays are rejected. Tools: `vet_package {ecosystem, name,
+version?}`, `vet_command {command}`, and `vet_lockfile_change {lockfile,
+base?}`. The lockfile tool shares the CLI differential audit, including JSR,
+skipped entries, notes, and dependency paths. Calls return structured content plus a
 text summary; bad arguments and unknown tools are JSON-RPC errors, while a
 failed audit is an `isError` result. stdout carries only MCP messages.
 Lockfiles must resolve under the server's working directory, commands are capped
