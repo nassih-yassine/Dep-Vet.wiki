@@ -57,8 +57,9 @@ IPv4-compatible, and 6to4 addresses inherit their embedded IPv4 verdict; Teredo,
 discard-only, documentation, loopback, RFC 1918, link-local, CGNAT, and ULA
 ranges are refused. Archive redirects are manual, capped at three, and cannot
 downgrade https to http. Composer code hosts require the package's declared
-source/dist host, with GitHub owner/repo matching (including GitHub's codeload
-redirect from a declared source). Dev overrides need
+source URL only: outside Packagist, the dist host must be in the fixed
+GitHub/GitLab/Bitbucket set and the source must name the same provider, with
+case-insensitive GitHub owner/repo matching (codeload included). Dev overrides need
 `DEPVET_ALLOW_INSECURE_BASES=1` or `--dev-registry`; refusals exit `3`.
 
 ## When the advisory list is partial

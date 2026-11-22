@@ -52,7 +52,7 @@ now)`; the renderer and exit code are shared.
 | `src/plan.rs` | npm range resolver from packuments, no installs |
 | `src/sbom.rs` | CycloneDX/SPDX inventories from lockfile data |
 | `src/sarif.rs` | SARIF 2.1.0 result mapping |
-| `src/netpolicy.rs` | outbound URL allowlist, IP/redirect policy, DNS filter |
+| `src/netpolicy.rs` | outbound URL allowlist, Composer source binding, IP/redirect policy, DNS filter |
 | `src/archive/` | bounded in-memory tar.gz/zip/gem extraction |
 | `src/rules.rs` | archive text rules, comment stripping, partial-scan disclosure |
 | `src/inspect.rs` | archive URLs, checksums, Sigstore, release diff, cache |

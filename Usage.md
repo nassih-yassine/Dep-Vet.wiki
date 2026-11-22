@@ -165,9 +165,10 @@ Archive and provenance URLs are untrusted registry data. dep-vet requires
 `https`, an ecosystem host allowlist, no credentials or non-default ports, and a
 public IP literal; loopback, RFC 1918, link-local, CGNAT, ULA, documentation,
 Teredo, discard-only, and transition ranges embedding a private IPv4 are
-refused. Composer GitHub/GitLab/Bitbucket hosts must be the exact source/dist
-host declared by the package; GitHub URLs must name the same owner/repo
-(GitHub's codeload redirect from a declared source is allowed).
+refused. Composer's origin comes from `source.url` only. Outside Packagist,
+the dist host must be exactly GitHub, GitLab, or Bitbucket (no subdomains) and
+the source host must match that provider; GitHub URLs must name the same
+owner/repo, with GitHub's codeload redirect allowed.
 Redirects are followed manually at most three times, revalidated on every hop,
 with no `https`→`http` downgrade. DNS answers are filtered before connecting.
 
