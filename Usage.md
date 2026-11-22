@@ -168,7 +168,9 @@ Teredo, discard-only, and transition ranges embedding a private IPv4 are
 refused. Composer's origin comes from `source.url` only. Outside Packagist,
 the dist host must be exactly GitHub, GitLab, or Bitbucket (no subdomains) and
 the source host must match that provider; GitHub URLs must name the same
-owner/repo, with GitHub's codeload redirect allowed.
+owner/repo, with GitHub's codeload redirect allowed. The downloaded archive
+must declare the requested package name in `composer.json`, or inspection
+exits `3`.
 Redirects are followed manually at most three times, revalidated on every hop,
 with no `https`→`http` downgrade. DNS answers are filtered before connecting.
 

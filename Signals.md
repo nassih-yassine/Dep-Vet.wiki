@@ -59,7 +59,8 @@ benchmarking, ORCHID, SRv6, and deprecated 6to4-relay ranges are refused. Archiv
 downgrade https to http. Composer code hosts require the package's declared
 source URL only: outside Packagist, the dist host must be in the fixed
 GitHub/GitLab/Bitbucket set and the source must name the same provider, with
-case-insensitive GitHub owner/repo matching (codeload included). Dev overrides need
+case-insensitive GitHub owner/repo matching (codeload included). The archive
+must declare the requested `composer.json` name. Dev overrides need
 `DEPVET_ALLOW_INSECURE_BASES=1` or `--dev-registry`; refusals exit `3`.
 
 ## When the advisory list is partial
