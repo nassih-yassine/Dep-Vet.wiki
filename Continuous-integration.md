@@ -91,6 +91,31 @@ Notes that save debugging time:
 - Set `DEPVET_CACHE_DIR` and cache the directory between runs if the job adds
   many dependencies; otherwise every added package is a cold fetch.
 
+## SARIF and SBOM
+
+For GitHub Code Scanning, keep the exit code and upload the SARIF file:
+
+```sh
+dep-vet audit package-lock.json --format sarif -o dep-vet.sarif
+```
+
+```yaml
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: dep-vet.sarif
+```
+
+For an inventory, write CycloneDX or SPDX JSON:
+
+```sh
+dep-vet sbom package-lock.json --format cyclonedx -o bom.cdx.json
+dep-vet sbom package-lock.json --format spdx -o bom.spdx.json
+```
+
+`-o` leaves stdout empty and keeps the audit exit code. SBOMs contain only
+lockfile data; missing licenses/provenance are omitted or `NOASSERTION`.
+
 ## Any CI
 
 ```sh
