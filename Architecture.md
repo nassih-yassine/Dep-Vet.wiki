@@ -101,6 +101,11 @@ oversize, entry-cap, and decompression stops are disclosed as findings.
 **Agent tools are advisory.** They catch hallucinated names and typosquats, not
 a hostile agent, and never inspect transitive dependencies.
 
-**Provenance is presence in audits, verification in `inspect`.** `present` never
+**Provenance is presence, verification, and opt-in policy.** `present` never
 means a signature was verified. `inspect npm` verifies offline against the
-embedded Sigstore root and states exactly what passed.
+embedded Sigstore root and states exactly what passed. `[trusted_publishers]`
+can then judge whether that verified signer is trusted; audits do not apply it.
+
+**Composer source claims need an archive check.** The source/dist URLs come
+from the same Packagist response. The archive's `composer.json` name must match
+the requested package, but repository ownership is not independently proven.
