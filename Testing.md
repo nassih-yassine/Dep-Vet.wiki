@@ -8,12 +8,14 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-The suite is 538 unit tests and 156 end-to-end tests. CI runs it on Ubuntu,
+The suite is 583 unit tests and 192 end-to-end tests. CI runs it on Ubuntu,
 macOS, and Windows; shell- and inotify-dependent tests are gated to Unix/Linux.
 
 ## Tests never touch the network
 
-`tests/cli.rs` starts a local `TcpListener`, serves a routes table, and points
+Outbound URL tests cover private/loopback/transition IPs, redirect loops and
+hops, relative locations, DNS filtering, Composer metadata context, and the
+dev-override gate. `tests/cli.rs` starts a local `TcpListener`, serves a routes table, and points
 the binary at it through `DEPVET_REGISTRY_BASE`, `DEPVET_DOWNLOADS_BASE`, and
 `DEPVET_OSV_BASE`. The cache is disabled with `DEPVET_NO_CACHE=1` except in the
 cache tests, which use a temporary `DEPVET_CACHE_DIR`. Nothing reads or writes

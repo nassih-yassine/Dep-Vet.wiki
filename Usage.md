@@ -45,8 +45,9 @@ Vetting is read-only. `dep-vet` never installs the package, never writes a
 lockfile, and never executes package code. It only reads registry metadata and
 advisories, then applies local rules.
 
-Version ranges are rejected with guidance: pass an exact version or a dist-tag,
-not `^5.0.0`. Go accepts pseudo-versions and `/v2` suffixes.
+One-package audits accept an exact version or a dist-tag, not a range like
+`^5.0.0`; `plan` is the command that resolves ranges. Go accepts
+pseudo-versions and `/v2` suffixes.
 
 For npm, if the current directory or a parent contains `package-lock.json`, its
 dependency names join the typosquat list, so a package one edit from something
@@ -87,6 +88,92 @@ the trusted root embedded in the binary: DSSE signature, Fulcio chain, SCT,
 Rekor inclusion, and artifact binding. The report shows the signer identity
 and issuer, or why verification was not possible. Audits only report
 attestation presence and claims.
+
+## Plan an npm tree
+
+```sh
+dep-vet plan npm express@5
+dep-vet plan npm express@^4.18 --json
+```
+
+Reads npm packuments, picks the highest version satisfying each range, and
+follows `dependencies`, `optionalDependencies`, and `peerDependencies`. It never
+downloads a tarball, runs a lifecycle script, or installs. `||` alternatives are
+tried; multiple versions of a name are listed; cycles terminate. The resolver is
+capped at 2,000 packages and 50 levels, and required unresolved edges or
+truncation exit `3`. Optional/peer misses do not. Non-semver specs, dev
+dependencies, and npm hoisting are not modeled.
+
+## See the dependency graph
+
+```sh
+dep-vet tree package-lock.json
+dep-vet tree package-lock.json --json
+```
+
+`tree` reads the graph npm already resolved: nodes, parent/child edges (normal,
+dev, optional, peer), direct flags, and nested versions. A missing dependency is
+listed under `unresolved`; cycles are cut. No network is used.
+
+## Compare two releases
+
+```sh
+dep-vet diff npm lodash@4.17.20 lodash@4.17.21
+```
+
+Beyond file content, `diff` compares npm publisher accounts, verified
+attestation status and signer identity, declared `package.json` dependencies,
+and registry checksums. OSV is queried for both versions: advisories introduced
+by the new release carry severity and a link, and resolved ones are noted. If
+either lookup fails, the advisory delta is reported as not checked.
+
+## SARIF and SBOM
+
+```sh
+dep-vet audit package-lock.json --format sarif -o results.sarif
+dep-vet sbom package-lock.json --format cyclonedx
+dep-vet sbom package-lock.json --format spdx -o bom.json
+```
+
+SARIF 2.1.0 maps HIGH to `error`, WARN to `warning`, and INFO to `note`, with
+stable rule ids and a lockfile artifact location. CycloneDX 1.5 and SPDX 2.3
+inventories use only lockfile data: PURLs, npm checksums and edges, and the
+project component. Missing licenses, downloads, or provenance stay absent or
+`NOASSERTION`; skipped entries are disclosed.
+
+## Publisher trust policy
+
+```toml
+[provenance]
+require_attestation = true
+require_verified_source = true
+
+[trusted_publishers]
+github_organizations = ["trusted-org"]
+repositories = ["trusted-org/example"]
+workflows = ["trusted-org/example/.github/workflows/release.yml"]
+```
+
+`inspect npm` matches the verified Fulcio signer against these lists and
+requires the GitHub Actions issuer. Violations are WARN findings
+(`PROVENANCE-TRUST-001/002/003`). Defaults are off; a valid signature alone is
+not trust. Non-npm inspections report the policy as not checked.
+
+## Outbound URLs
+
+Archive and provenance URLs are untrusted registry data. dep-vet requires
+`https`, an ecosystem host allowlist, no credentials or non-default ports, and a
+public IP literal; loopback, RFC 1918, link-local, CGNAT, ULA, documentation,
+Teredo, discard-only, and transition ranges embedding a private IPv4 are
+refused. Composer GitHub/GitLab/Bitbucket hosts must be the exact source/dist
+host declared by the package; GitHub URLs must name the same owner/repo
+(GitHub's codeload redirect from a declared source is allowed).
+Redirects are followed manually at most three times, revalidated on every hop,
+with no `https`→`http` downgrade. DNS answers are filtered before connecting.
+
+`DEPVET_*_BASE` requires `DEPVET_ALLOW_INSECURE_BASES=1` or `--dev-registry`,
+applies only to that exact host/port, warns once, and marks reports
+`unofficial_registry`. Refusals exit `3` and name the host.
 
 ## Guard an install command
 

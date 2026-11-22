@@ -18,8 +18,12 @@ CLI (clap)
   ├─ audit <lockfile>        → every package in the tree
   ├─ lock <file> --base      → git show base, diff name@version
   ├─ watch <file>            → re-audit on change (notify, 300ms debounce)
+  ├─ tree <package-lock>     → resolved graph, no network
+  ├─ plan npm <pkg>@<range>  → packument-only resolver, no installs
   ├─ inspect <eco> <pkg>     → download, verify, extract, rules
-  ├─ diff <eco> <old> <new>  → content + findings diff
+  ├─ diff <eco> <old> <new>  → content + trust + advisory diff
+  ├─ audit --format sarif    → SARIF 2.1.0
+  ├─ sbom --format ...       → CycloneDX 1.5 or SPDX 2.3
   ├─ guard --check -- <cmd>  → intent::parse → audits → guard JSON
   ├─ hook claude             → PreToolUse JSON → child guard → decision
   └─ mcp                     → JSON-RPC stdio tools
@@ -40,10 +44,15 @@ now)`; the renderer and exit code are shared.
 | `src/pypi.rs`, `crates.rs`, `go.rs`, `jsr.rs` | their registries and profiles |
 | `src/rubygems.rs`, `nuget.rs`, `maven.rs`, `composer.rs` | their registries |
 | `src/osv.rs` | batch IDs, detail fetch, severity, alias dedupe |
-| `src/http.rs` | one agent, retries, cache policy, response source |
+| `src/http.rs` | metadata/archive agents, retries, cache, manual redirects, DNS filter |
 | `src/cache.rs` | SQLite cache: TTL, stale cap, retention, archive blobs |
 | `src/signals.rs` | metadata rules, transitions, typosquat suppression |
-| `src/typosquat.rs` | Levenshtein, homoglyphs, per-ecosystem seeds |
+| `src/typosquat.rs` | Damerau–Levenshtein, Unicode folds, per-ecosystem seeds |
+| `src/graph.rs` | npm lockfile graph, dependency paths, tree renderer |
+| `src/plan.rs` | npm range resolver from packuments, no installs |
+| `src/sbom.rs` | CycloneDX/SPDX inventories from lockfile data |
+| `src/sarif.rs` | SARIF 2.1.0 result mapping |
+| `src/netpolicy.rs` | outbound URL allowlist, IP/redirect policy, DNS filter |
 | `src/archive/` | bounded in-memory tar.gz/zip/gem extraction |
 | `src/rules.rs` | archive text rules, comment stripping, partial-scan disclosure |
 | `src/inspect.rs` | archive URLs, checksums, Sigstore, release diff, cache |
@@ -67,6 +76,20 @@ finding and appears in `not_checked`; it never reads as clean.
 
 **Advisory failure is an INFO finding.** "We could not check" must never read as
 "nothing found".
+
+**Outbound data is untrusted.** Archive and provenance URLs are checked against
+an ecosystem allowlist, private/transition IP ranges, redirect limits, and a DNS
+answer filter before a connection is made. Dev overrides are gated and marked
+in reports.
+
+**`plan` resolves, it does not install.** It reads packuments only, follows
+normal/optional/peer edges, keeps multiple versions, and reports unresolved
+ranges instead of guessing. `tree` is the lockfile's graph, not a second
+resolver.
+
+**SBOM is inventory.** It emits only lockfile-derived names, versions, PURLs,
+checksums, and npm edges; missing licenses or provenance stay absent or
+`NOASSERTION`.
 
 **Cache policy is deliberate.** Fresh entries skip the network; transient
 failures may use stale data, except 404. Advisory answers are capped at 24 hours

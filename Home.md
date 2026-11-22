@@ -36,8 +36,12 @@ dep-vet npm express@5.3.0                  # one package, before adding it
 dep-vet audit package-lock.json            # every package in the tree
 dep-vet lock package-lock.json --base main # only the packages a change adds
 dep-vet watch package-lock.json            # re-audit on save
+dep-vet tree package-lock.json             # show the resolved npm graph
+dep-vet plan npm express@5                 # resolve a range without installing
 dep-vet inspect npm lodash@4.17.20         # download, verify, scan the archive
 dep-vet diff npm lodash@4.17.20 lodash@4.17.21
+dep-vet audit package-lock.json --format sarif -o results.sarif
+dep-vet sbom package-lock.json --format cyclonedx
 dep-vet guard --check -- npm i express     # vet an install command
 dep-vet hook claude                        # Claude Code PreToolUse hook
 dep-vet mcp                                # MCP server over stdio
@@ -45,8 +49,15 @@ dep-vet mcp                                # MCP server over stdio
 
 - **Metadata audits** cover nine ecosystems, advisories, typosquats against a
   seed and your own lockfile, publishers, dormancy, and release transitions.
+- **Dependency intelligence** shows the graph a lockfile already resolved
+  (`tree`) and resolves an npm range from packuments (`plan`) without running
+  installs.
 - **Archive inspection** verifies checksums and Sigstore provenance, extracts in
   memory under hard caps, and scans source without executing anything.
+- **Release comparison** covers files, install scripts, publisher, provenance,
+  declared dependencies, integrity, and new advisories.
+- **CI output** includes SARIF 2.1.0 for code scanning and CycloneDX/SPDX
+  inventories.
 - **Agent tools** stop hallucinated or typosquatted direct installs before they
   run, with an honest limit: transitive dependencies are not checked.
 

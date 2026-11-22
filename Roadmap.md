@@ -7,8 +7,8 @@ Built means merged to `main` and covered by tests.
 - **Nine ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
   Maven/AndroidX, and Composer, each with an honest `not_checked` list.
 - **Commands**: `npm`/`pypi`/`crates`/`go`/`jsr`/`gem`/`nuget`/`maven`/
-  `composer`, `audit`, `lock`, `watch`, `inspect`, `diff`, `guard`, `hook`,
-  and `mcp`.
+  `composer`, `audit`, `lock`, `watch`, `tree`, `plan`, `inspect`, `diff`,
+  `sbom`, `guard`, `hook`, and `mcp`; `audit` also emits SARIF 2.1.0.
 - **Lockfiles**: npm v2/v3, pnpm, yarn (classic and Berry), bun, Deno,
   requirements, Pipfile.lock, Poetry, uv, Cargo.lock, go.mod, Gemfile.lock,
   NuGet lock and packages.config, Composer, and gradle.lockfile.
@@ -18,6 +18,15 @@ Built means merged to `main` and covered by tests.
 - **Archive inspection**: checksum verification, Sigstore verification for npm
   (offline), 16 text rules, release diffs, bounded decompression, and partial
   scan disclosure.
+- **Dependency intelligence**: npm lockfile graphs and dependency paths;
+  packument-only npm range resolution with conflict, cycle, and unresolved
+  reporting.
+- **Trust output**: SARIF 2.1.0 and CycloneDX 1.5/SPDX 2.3; differential
+  publisher, provenance, dependency, integrity, and advisory analysis.
+- **Outbound URL policy**: ecosystem allowlists, private/transition IP
+  rejection, bounded redirects, DNS answer filtering, and gated dev overrides.
+- **Typosquat regression set**: 56 cases with measured precision/recall floors
+  and exact documented-attack targets.
 - **Agent tools**: `guard`, a Claude Code PreToolUse hook with install/uninstall,
   and a stdio MCP server.
 - **Reliability**: retries with backoff, a five-minute advisory TTL, a 24-hour
@@ -26,9 +35,9 @@ Built means merged to `main` and covered by tests.
 ## Next
 
 1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
-2. SARIF and SBOM output for CI consumers.
-3. Publisher history beyond the immediately previous release.
-4. More ecosystem lockfiles (a Maven tree format where one exists).
+2. Publisher history beyond the immediately previous release.
+3. More ecosystem lockfiles (a Maven tree format where one exists).
+4. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
 
 ## Not planned
 
