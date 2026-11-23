@@ -64,7 +64,7 @@ dep-vet mcp                                # MCP server over stdio
 ## Quick start
 
 ```sh
-cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
+cargo install dep-vet
 
 dep-vet npm express@5.3.0
 dep-vet pypi requests==2.31.0

@@ -22,7 +22,7 @@ x86_64.
 ## From source
 
 ```sh
-cargo install --git https://github.com/nassih-yassine/Dep-Vet.git
+cargo install dep-vet
 ```
 
 Requires Rust 1.88 or newer. The result is one binary with no runtime
