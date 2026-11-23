@@ -19,6 +19,16 @@ Releases are checksummed (`sha256.sum`) and carry SLSA provenance attestations.
 They cover Linux glibc and static musl, macOS aarch64 and x86_64, and Windows
 x86_64.
 
+## npm
+
+```sh
+npx @nassihyas/dep-vet audit package-lock.json
+npm install --global @nassihyas/dep-vet
+```
+
+The package bundles all five platform binaries and selects one at runtime. It
+has no install script and downloads nothing during install.
+
 ## Homebrew
 
 ```sh
