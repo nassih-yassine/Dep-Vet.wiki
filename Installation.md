@@ -42,6 +42,9 @@ docker run --rm -v "$PWD:/work" -w /work \
   ghcr.io/nassih-yassine/dep-vet:v0.13.1 audit package-lock.json
 ```
 
+The image supports `linux/amd64` and `linux/arm64`, runs as non-root, and
+contains only the static binary.
+
 ## From source
 
 ```sh
