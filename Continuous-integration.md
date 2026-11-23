@@ -27,12 +27,12 @@ editing the previous comment instead of adding a new one on every push.
 | `2` high risk | fail |
 | `3` could not check | fail |
 
-The action downloads the prebuilt installer for `ref` (default `v0.13.0`), so a
+The action downloads the prebuilt installer for `ref` (default `v0.13.1`), so a
 run starts in seconds. When that ref has no release it falls back to compiling
 from source; a `vX.Y.Z` ref uses `--tag`, other refs use `--branch`.
 
 Optional inputs: `lockfile` (default `package-lock.json`), `base` (defaults to
-the pull request base branch), and `ref` (default `v0.13.0`). They are passed to
+the pull request base branch), and `ref` (default `v0.13.1`). They are passed to
 the script as quoted environment values, so paths with spaces work.
 
 **`uses:` pins the workflow file, not the binary.** The install step follows the
