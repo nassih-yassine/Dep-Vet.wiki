@@ -25,6 +25,8 @@ x86_64.
 cargo install dep-vet
 ```
 
+Crate page: https://crates.io/crates/dep-vet
+
 Requires Rust 1.88 or newer. The result is one binary with no runtime
 dependency: it does not need Node, does not shell out to npm, and does not need a
 Python or JVM runtime.
