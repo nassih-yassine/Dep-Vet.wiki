@@ -13,8 +13,9 @@ Built means merged to `main` and covered by tests.
   requirements, Pipfile.lock, Poetry, uv, Cargo.lock, go.mod, Gemfile.lock,
   NuGet lock and packages.config, Composer, and gradle.lockfile.
 - **Release transitions**: dormant-then-published (INFO), install-script changes
-  (WARN/HIGH), added dependencies, publisher changes, release bursts (INFO),
-  repository changes (INFO), and dropped provenance (WARN).
+  (WARN/HIGH), added dependencies, publisher changes with bounded recent
+  history, release bursts (INFO), repository changes (INFO), and dropped
+  provenance (WARN).
 - **Archive inspection**: checksum verification, Sigstore verification for npm
   (offline), 16 text rules, release diffs, bounded decompression, and partial
   scan disclosure.
@@ -35,9 +36,9 @@ Built means merged to `main` and covered by tests.
 ## Next
 
 1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
-2. Publisher history beyond the immediately previous release.
-3. More ecosystem lockfiles (a Maven tree format where one exists).
-4. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
+2. Maven dependency trees beyond Gradle's lockfile format.
+3. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
+4. Publisher history beyond the bounded recent window.
 
 ## Not planned
 
