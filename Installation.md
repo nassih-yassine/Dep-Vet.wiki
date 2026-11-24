@@ -48,7 +48,7 @@ brew install dep-vet
 
 ```sh
 docker run --rm -v "$PWD:/work" -w /work \
-  ghcr.io/nassih-yassine/dep-vet:v0.13.4 audit package-lock.json
+  ghcr.io/nassih-yassine/dep-vet:v0.13.6 audit package-lock.json
 ```
 
 The image supports `linux/amd64` and `linux/arm64`, runs as non-root, and
