@@ -313,6 +313,22 @@ Every key is optional. Missing registry data is reported as not checked, never
 as passing. Licenses are normalised to SPDX ids; an unreadable license is not
 checked.
 
+## Scan GitHub Actions workflows
+
+```sh
+dep-vet workflows                 # .github/workflows
+dep-vet workflows path/to/ci.yml  # one file or a directory
+dep-vet workflows --json
+```
+
+The scanner reads workflow YAML line-wise (no YAML parser) and ignores
+comments. It flags actions not pinned to a full commit SHA,
+`pull_request_target` with a checkout of the PR head, attacker-controlled event
+fields inside `run:`, `permissions: write-all`, downloaded scripts piped into a
+shell, and secrets echoed to the log. Exit `0` clean, `1` warning, `2` HIGH,
+`3` unreadable path. Findings name the file and line and are not package
+allowlist entries.
+
 ## Audit an installed tree
 
 ```sh

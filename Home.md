@@ -42,6 +42,7 @@ dep-vet inspect npm lodash@4.17.20         # download, verify, scan the archive
 dep-vet diff npm lodash@4.17.20 lodash@4.17.21
 dep-vet audit package-lock.json --format sarif -o results.sarif
 dep-vet sbom package-lock.json --format cyclonedx
+dep-vet workflows                          # scan .github/workflows for risky patterns
 dep-vet guard --check -- npm i express     # vet an install command
 dep-vet update                             # latest release and how to upgrade
 dep-vet hook claude                        # Claude Code PreToolUse hook
