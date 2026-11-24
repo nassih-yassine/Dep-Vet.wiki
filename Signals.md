@@ -113,6 +113,22 @@ version with the previous release:
 - **Provenance dropped** (WARN) — the previous release carried an attestation,
   this one does not.
 
+## Text signals
+
+Two rules read package text, not just code, because both are aimed at whoever
+reads the report:
+
+- `TEXT-INVISIBLE-001` — zero-width and bidi control characters
+  (`U+200B–200F`, `U+2060`, `U+FEFF`, `U+202A–202E`, `U+2066–2069`) that hide
+  text from a human reviewer. Reported with the code point, file, and line.
+- `TEXT-INJECTION-001` — phrasing addressed to a model rather than a person, such
+  as "ignore previous instructions" or "do not tell the user". The phrase list is
+  deliberately narrow.
+
+Both are WARN with medium confidence, capped at five hits per archive, and can be
+disabled through `[inspect] disabled_rules`. They are heuristics: a hit means
+"open the file and look", and a clean readme proves nothing.
+
 ## Archive inspection and provenance
 
 `inspect` adds rules for JS, Python, shell, Rust `build.rs`, Go, and PHP: lone

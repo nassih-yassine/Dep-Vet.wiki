@@ -43,6 +43,7 @@ dep-vet diff npm lodash@4.17.20 lodash@4.17.21
 dep-vet audit package-lock.json --format sarif -o results.sarif
 dep-vet sbom package-lock.json --format cyclonedx
 dep-vet guard --check -- npm i express     # vet an install command
+dep-vet update                             # latest release and how to upgrade
 dep-vet hook claude                        # Claude Code PreToolUse hook
 dep-vet mcp                                # MCP server over stdio
 ```
@@ -60,6 +61,9 @@ dep-vet mcp                                # MCP server over stdio
   inventories.
 - **Agent tools** stop hallucinated or typosquatted direct installs before they
   run, with an honest limit: transitive dependencies are not checked.
+
+It also flags zero-width and bidi characters and text addressed to an AI reader
+in package readmes and code, as WARN heuristics rather than verdicts.
 
 ## Quick start
 
