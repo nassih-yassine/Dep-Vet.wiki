@@ -296,6 +296,23 @@ Caps must be positive and at most their maximum. Values are validated and
 converted with overflow-safe arithmetic at parse time; an oversized number is a
 configuration error, not a wrapped limit.
 
+Install thresholds live in the same file:
+
+```toml
+[policy]
+min_age_days = 30
+min_weekly_downloads = 1000
+require_provenance = true
+max_advisory_severity = "high"
+allowed_licenses = ["MIT", "Apache-2.0"]
+denied_licenses = ["GPL-3.0-only"]  # always HIGH
+severity = "warn"                   # for the threshold rules
+```
+
+Every key is optional. Missing registry data is reported as not checked, never
+as passing. Licenses are normalised to SPDX ids; an unreadable license is not
+checked.
+
 ## Audit an installed tree
 
 ```sh
