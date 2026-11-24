@@ -1,5 +1,17 @@
 # Usage
 
+## Updating
+
+```sh
+dep-vet update            # current, latest, and the command for this channel
+dep-vet update --check    # exit 1 when newer, 0 when current, 3 on failure
+```
+
+The channel is detected from the executable path (Homebrew, Cargo, npm, Scoop,
+Docker) or the distro marker (Debian, Fedora, Arch, Alpine). `--check` never
+exits `2`; a failed check is `3`, so it cannot be confused with a HIGH verdict.
+`update` never replaces the binary.
+
 ## Check one package
 
 ```sh
