@@ -39,7 +39,9 @@ scoop install nassih-yassine/dep-vet
 ## Homebrew
 
 ```sh
-brew install nassih-yassine/tap/dep-vet
+brew tap nassih-yassine/tap
+brew trust nassih-yassine/tap   # newer Homebrew refuses untrusted taps
+brew install dep-vet
 ```
 
 ## Docker
