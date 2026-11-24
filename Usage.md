@@ -223,6 +223,9 @@ dep-vet mcp                    # stdio JSON-RPC, one JSON object per line
 dep-vet mcp --print-config     # .mcp.json + claude mcp add line
 ```
 
+The server is listed in the official MCP Registry as
+`io.github.nassih-yassine/dep-vet`, so registry-aware clients can find it there.
+
 Requests must be JSON-RPC 2.0 objects with a string method and a string,
 number, or null id; notifications get no response, invalid requests get
 `-32600`, and batch arrays are rejected. Tools: `vet_package {ecosystem, name,
