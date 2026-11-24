@@ -29,6 +29,13 @@ npm install --global @nassihyas/dep-vet
 The package bundles all five platform binaries and selects one at runtime. It
 has no install script and downloads nothing during install.
 
+## Scoop (Windows)
+
+```powershell
+scoop bucket add nassih-yassine https://github.com/nassih-yassine/scoop-bucket
+scoop install nassih-yassine/dep-vet
+```
+
 ## Homebrew
 
 ```sh
