@@ -121,6 +121,7 @@ dependencies, and npm hoisting are not modeled.
 ```sh
 dep-vet plan maven org.slf4j:slf4j-api@2.0.17
 dep-vet plan maven org.springframework.boot:spring-boot-starter-web@3.2.0 --json
+dep-vet plan maven ./pom.xml
 ```
 
 Fetches POMs from Maven Central and applies parent chains, properties,
@@ -128,7 +129,9 @@ classifiers, exclusions, `dependencyManagement`, and imported BOMs. Follows
 compile/runtime dependencies with nearest-definition mediation. Profiles are
 not evaluated, ranges and `LATEST`/`RELEASE` are unresolved, and a missing POM
 or required edge exits `3`. Only `repo.maven.apache.org` is fetched; a
-repository declared inside a POM is ignored.
+repository declared inside a POM is ignored. A local `pom.xml` resolves the
+project's declared dependencies; its parent and BOMs are fetched, but a parent
+that lives only beside it (multi-module reactor) is unresolved.
 
 ## See the dependency graph
 

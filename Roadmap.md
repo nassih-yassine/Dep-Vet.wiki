@@ -40,7 +40,7 @@ Built means merged to `main` and covered by tests.
 ## Next
 
 1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
-2. A `tree pom.xml` project resolver (a single Maven coordinate is already resolved by `plan maven`).
+2. Multi-module Maven reactor resolution; single coordinates and poms already resolve.
 3. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
 
 ## Not planned
