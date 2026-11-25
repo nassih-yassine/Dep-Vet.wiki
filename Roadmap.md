@@ -1,50 +1,40 @@
 # Roadmap
 
-Built means merged to `main` and covered by tests.
+Built means merged to `main`, tested, and documented.
 
 ## Built
 
 - **Nine ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
-  Maven/AndroidX, and Composer, each with an honest `not_checked` list.
-- **Commands**: `npm`/`pypi`/`crates`/`go`/`jsr`/`gem`/`nuget`/`maven`/
-  `composer`, `audit`, `lock`, `watch`, `tree`, `plan`, `inspect`, `diff`,
-  `sbom`, `guard`, `hook`, `mcp`, `workflows`, and `mcp-config`; `audit`
-  also emits SARIF 2.1.0.
-- **Lockfiles**: npm v2/v3, pnpm, yarn (classic and Berry), bun, Deno,
-  requirements, Pipfile.lock, Poetry, uv, Cargo.lock, go.mod, Gemfile.lock,
-  NuGet lock and packages.config, Composer, and gradle.lockfile.
-- **Release transitions**: dormant-then-published (INFO), install-script changes
-  (WARN/HIGH), added dependencies, publisher changes with full
-  per-release history where the registry exposes it, release bursts (INFO), repository changes (INFO), and dropped
-  provenance (WARN).
-- **Archive inspection**: checksum verification, Sigstore verification for npm
-  (offline), 16 text rules, release diffs, bounded decompression, and partial
-  scan disclosure.
-- **Dependency intelligence**: npm lockfile graphs and dependency paths;
-  packument-only npm range resolution with conflict, cycle, and unresolved
-  reporting.
-- **Exploit and repository intelligence**: EPSS scores, CISA KEV listings,
-  OpenSSF Scorecard, SPDX-normalised licenses, and `.depvet.toml` install
-  policy thresholds.
-- **Trust output**: SARIF 2.1.0 and CycloneDX 1.5/SPDX 2.3; differential
-  publisher, provenance, dependency, integrity, and advisory analysis.
-- **Outbound URL policy**: ecosystem allowlists, private/transition IP
-  rejection, bounded redirects, DNS answer filtering, and gated dev overrides.
-- **Typosquat regression set**: 56 cases with measured precision/recall floors
-  and exact documented-attack targets.
-- **Agent tools**: `guard`, a Claude Code PreToolUse hook with install/uninstall,
-  and a stdio MCP server.
-- **Reliability**: retries with backoff, a five-minute advisory TTL, a 24-hour
-  stale cap with disclosure, and a 3-OS test matrix.
+  Maven/AndroidX, Composer, each with an honest `not_checked` list.
+- **Commands**: package checks, `audit`, `lock`, `watch`, `tree`, `plan`,
+  `inspect`, `diff`, `sbom`, `guard`, `hook`, `mcp`, `workflows`, `mcp-config`,
+  and `update`; `audit` also emits SARIF.
+- **Trees**: npm graph from `package-lock.json`; npm plan from packuments;
+  Maven plan from POMs or a local `pom.xml`; Maven trees from
+  `mvn dependency:tree`; 17 lockfile formats in total.
+- **Release intelligence**: EPSS, CISA KEV, OpenSSF Scorecard, SPDX license
+  normalisation, publisher history across every release the registry names.
+- **Archive inspection**: checksum verification, offline Sigstore verification
+  for npm, source rules, release diffs, bounded decompression, partial-scan
+  disclosure.
+- **Automation**: GitHub Actions workflow scan, MCP/agent config scan, Claude
+  Code hook, MCP server, reusable PR action.
+- **Output**: human, JSON with confidence, SARIF 2.1.0, CycloneDX 1.5, SPDX 2.3.
+- **Reliability**: retries with backoff, deliberate cache TTLs, a five-minute
+  advisory TTL with a stale cap, a 3-OS test matrix, and a self-auditing CI job.
 
 ## Next
 
-1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
-2. Multi-module Maven reactor resolution; single coordinates and poms already resolve.
-3. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
+1. Multi-module Maven reactor resolution and profile evaluation. A single
+   coordinate and a single local `pom.xml` already resolve.
+2. Publisher identity for ecosystems that do not expose it per release. npm and
+   crates.io already have complete history.
 
 ## Not planned
 
 - A risk score. Scores hide evidence.
 - Executing package code to learn what it does.
-- Sending package names to anything but the public registries and OSV.
+- Sending package names anywhere except the public registries, advisory
+  services, and the opt-outable update check.
+- A YAML engine inside the workflow scanner. It is a first pass; zizmor and
+  actionlint remain the deeper tools.

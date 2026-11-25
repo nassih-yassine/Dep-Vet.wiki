@@ -1,63 +1,86 @@
 # FAQ
 
-**Is this a CVE scanner?**
-No. Advisories are one signal. The core question is broader and earlier: should
-this tarball run on my machine at all? `npm audit` answers "is an installed
-version vulnerable?" after the fact. dep-vet answers before install.
+### Why not just use `npm audit`?
 
-**Does it support bun, pnpm, or yarn?**
-Yes. `dep-vet npm <pkg>` audits the package itself, and `audit`/`lock` parse
-`bun.lock`, `pnpm-lock.yaml`, and `yarn.lock` (classic and Berry). Note that bun
-runs lifecycle scripts only for `trustedDependencies`, so a `postinstall` warning
-is true metadata but a smaller risk there than under npm.
+`npm audit` answers "is a version already installed known to be vulnerable?"
+It needs a lockfile or an install, and it runs after `postinstall` hooks have
+executed. Dep-Vet answers "should I trust this package enough to install it?"
+and also looks at install scripts, typosquats, maintainers, provenance, and
+archive contents. They are complementary.
 
-**Does it support Python, Rust, or Go?**
-Yes: PyPI, crates.io, Go modules, JSR, RubyGems, NuGet, Maven/AndroidX, and
-Composer are all audited, with per-ecosystem honest `not_checked` lists.
+### Does Dep-Vet execute package code?
 
-**Why does an unknown subcommand exit 3 and not 2?**
-`2` means "high risk" in this contract. clap's own usage-error code is also `2`,
-so a typo would read as a dangerous package in CI. Parse failures are remapped to
-`3`.
+No. `audit`, `lock`, `guard`, `inspect`, `diff`, `plan`, and `tree` never run
+package code, never run install hooks, and never extract archives to disk.
+`inspect` extracts in memory with caps. The MCP and workflow scanners never
+start a server or evaluate YAML.
 
-**Why is there no score out of 100?**
-Scores hide evidence. Each finding stands alone and links to the record it came
-from, so a reviewer can check it in seconds.
+### Does it phone home?
 
-**What does it send to the network?**
-The package name and version you asked about, to the ecosystem's public registry
-(npm, PyPI, crates.io, deps.dev, JSR, RubyGems, NuGet, Maven, Packagist), the npm
-downloads API, and OSV. Archive inspection fetches the release the registry
-names. Nothing else: no telemetry, no account, no identifiers. Responses are
-cached locally in SQLite.
+Only documented requests: registries and package hosts, OSV, FIRST EPSS, CISA
+KEV, deps.dev, archive/provenance URLs, and an opt-outable update check to
+`api.github.com`. No account, API key, analytics, or crash reporting. The update
+check reveals your IP and version to GitHub, sends no package data, runs only on
+an interactive terminal, and is cached for 24 hours. Opt out with
+`DEPVET_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1`.
 
-**Does it work offline?**
-With a warm cache, yes: a network failure falls back to stale entries. A `404`
-never does, so a deleted package cannot look alive.
+### Can it run offline?
 
-**Why was my popular package flagged?**
-Please open an issue with the output. False positives are treated as bugs: they
-start with a failing test. The `GitHub Actions` publisher signal is an example
-that was caught and fixed this way.
+`tree`, `workflows`, and `mcp-config` are offline. Package audits need the
+registry and OSV unless the answers are already cached; a fresh cache is used
+for 24 hours (advisories five minutes). An unreachable registry is exit `3`, not
+a clean result.
 
-**Why "advisory check unavailable"?**
-OSV could not be reached, or the response was unreadable. The report says so as
-an INFO finding rather than implying the package has no known vulnerabilities.
-Exit code is unaffected.
+### Why does exit code 3 exist?
 
-**Can I allowlist a package?**
-Yes: `.depvet.toml` has `[[allow]]` entries with a required reason, and
-`[inspect]` caps/rules. An allowed finding stays visible as `[ALLOWED]` and stops
-affecting the exit code.
+`2` means "high risk"; `3` means "the check could not run or could not finish".
+Folding an incomplete audit into `0` would read as safe, and into `2` would
+confuse "this package is dangerous" with "the scanner broke". CI can act on the
+difference.
 
-**Can it stop an AI agent from installing a bad package?**
-Partly. `guard` and the Claude Code hook vet the direct packages named in an
-install command; they catch hallucinated names and typosquats. They do not check
-transitive dependencies, and a hostile or prompt-injected agent can bypass the
-parser with absolute paths, `python -c`, or nested subprocesses. Treat it as
-advisory against a hostile agent and useful against an honest one.
+### Why did an audit exit 3 when it found HIGH findings?
 
-**What is the MCP server for?**
-`dep-vet mcp` exposes the same checks as tools over stdio, so an MCP client can
-ask for a package verdict, a command verdict, or a lockfile diff without shelling
-out. stdout is protocol-only; logs go to stderr.
+Because something else could not be checked. The report names every package that
+failed and still shows the findings it has. An incomplete audit is never a pass.
+
+### Which ecosystems are fully covered?
+
+npm, PyPI, crates.io, and Composer expose the most metadata. RubyGems and NuGet
+are basic: no owner list, download figure, or install-script visibility. JSR has
+no advisories. Maven has no repository/owner/download data and no lockfile. Go
+exposes advisories and versions only. Those gaps appear under `not checked`.
+
+### Does it resolve transitive dependencies?
+
+`audit` and `lock` cover the installed tree from a lockfile. `plan` resolves npm
+ranges and Maven POMs before install. Single-package commands are direct only.
+`guard` audits the packages named in the command, not their transitive tree.
+
+### Why isn't Maven a normal lockfile ecosystem?
+
+Maven has no lockfile. Dep-Vet reads Maven's own resolved tree
+(`mvn dependency:tree -DoutputFile=maven-tree.txt`) or resolves one coordinate /
+local `pom.xml` through `plan maven`. Profiles and multi-module reactors are not
+approximated.
+
+### Why wasn't my package flagged as a typosquat?
+
+Names under four characters are skipped. A package with at least one million
+weekly downloads is never called a lookalike of a nearby name, and a legitimate
+neighbour is excluded on purpose: `preact` is not a `react` typo. Typosquat
+matching is a seed list, not a popularity ranking.
+
+### Is there a risk score?
+
+No. A score hides which signal fired and how strong the evidence is. Findings
+carry severity, confidence, and links instead.
+
+### Does it replace Socket, Snyk, or Dependabot?
+
+No. It adds the local, pre-install question those tools do not answer, without
+an account. It is not a hosted service, license-compliance suite, or update bot.
+
+### Which platforms are supported?
+
+Linux (x64/arm64, static musl where possible), macOS (x64/arm64), and Windows
+x64. One binary per platform; npm bundles all of them.

@@ -1,39 +1,19 @@
 # Installation
 
-## Prebuilt binary
-
-Linux and macOS:
-
-```sh
-curl --proto '=https' --tlsv1.2 -LsSf \
-  https://github.com/nassih-yassine/Dep-Vet/releases/latest/download/dep-vet-installer.sh | sh
-```
-
-Windows (PowerShell):
-
-```powershell
-irm https://github.com/nassih-yassine/Dep-Vet/releases/latest/download/dep-vet-installer.ps1 | iex
-```
-
-Releases are checksummed (`sha256.sum`) and carry SLSA provenance attestations.
-They cover Linux glibc and static musl, macOS aarch64 and x86_64, and Windows
-x86_64.
-
 ## npm
 
 ```sh
-npx @nassihyas/dep-vet audit package-lock.json
+npx @nassihyas/dep-vet npm express@5.3.0
 npm install --global @nassihyas/dep-vet
 ```
 
-The package bundles all five platform binaries and selects one at runtime. It
-has no install script and downloads nothing during install.
+The package bundles Linux (x64/arm64), macOS (x64/arm64), and Windows x64
+binaries, picks one at runtime, and has no install script.
 
-## Scoop (Windows)
+## Cargo
 
-```powershell
-scoop bucket add nassih-yassine https://github.com/nassih-yassine/scoop-bucket
-scoop install nassih-yassine/dep-vet
+```sh
+cargo install dep-vet
 ```
 
 ## Homebrew
@@ -44,40 +24,61 @@ brew trust nassih-yassine/tap   # newer Homebrew refuses untrusted taps
 brew install dep-vet
 ```
 
+## Windows — Scoop
+
+```powershell
+scoop bucket add nassih-yassine https://github.com/nassih-yassine/scoop-bucket
+scoop install nassih-yassine/dep-vet
+```
+
+The manifest lives in the personal bucket; Scoop's `Extras` bucket declined it
+on its popularity criteria.
+
 ## Docker
 
 ```sh
 docker run --rm -v "$PWD:/work" -w /work \
-  ghcr.io/nassih-yassine/dep-vet:v0.16.0 audit package-lock.json
+  ghcr.io/nassih-yassine/dep-vet:latest audit package-lock.json
 ```
 
-The image supports `linux/amd64` and `linux/arm64`, runs as non-root, and
-contains only the static binary.
+The image is distroless (no shell), signed with cosign, and carries SBOM and
+provenance attestations.
 
-## From source
+## Prebuilt archives and Linux packages
+
+Every [release](https://github.com/nassih-yassine/Dep-Vet/releases) carries
+`vX.Y.Z` tarballs/zip, shell and PowerShell installers, `.deb`, `.rpm`, `.apk`,
+and pacman packages for x86_64 and aarch64. The AUR `dep-vet-bin` package builds
+from the same static musl binaries.
+
+## Verify what you downloaded
+
+| Channel | Integrity | Authenticity |
+|---|---|---|
+| GitHub release archives | `.sha256` sidecar and `sha256.sum` | SLSA provenance attestation |
+| npm | registry tarball digest | no provenance attestation yet (account 2FA blocks trusted publishing) |
+| Docker | image digest | cosign keyless signature, SBOM, provenance |
+| crates.io | `.crate` checksum from the index | none |
+| Linux packages | built in CI from attested archives | build provenance attestation |
 
 ```sh
-cargo install dep-vet
+sha256sum -c dep-vet-x86_64-unknown-linux-musl.tar.xz.sha256
+gh attestation verify dep-vet-x86_64-unknown-linux-musl.tar.xz \
+  --repo nassih-yassine/Dep-Vet \
+  --signer-workflow nassih-yassine/Dep-Vet/.github/workflows/release.yml \
+  --source-ref refs/tags/v0.16.0
 ```
 
-Crate page: https://crates.io/crates/dep-vet
+`dep-vet inspect npm` verifies npm Sigstore bundles offline; audits never claim
+cryptographic verification.
 
-Requires Rust 1.88 or newer. The result is one binary with no runtime
-dependency: it does not need Node, does not shell out to npm, and does not need a
-Python or JVM runtime.
-
-## Verify it works
+## Update
 
 ```sh
-dep-vet npm express
+dep-vet update           # latest, channel, update command
+dep-vet update --check   # exit 1 when newer, 0 current, 3 failure
 ```
 
-This makes three kinds of request: the npm packument, the weekly download count,
-and the OSV advisory list. If you are offline with a warm cache, it still
-answers; advisories older than 24 hours are refused and reported as unchecked.
-
-## Shell completion and color
-
-`dep-vet --help` prints the banner and command list; pipes and CI never see the
-banner. Color is on for a terminal only; `--no-color` and `NO_COLOR` turn it off,
-`FORCE_COLOR` turns it on.
+The passive hint on interactive runs is silent in CI, JSON/SARIF/file output,
+hook, MCP, guard, and watch. Disable it with `DEPVET_NO_UPDATE_CHECK=1` or
+`NO_UPDATE_NOTIFIER=1`.
