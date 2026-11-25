@@ -48,6 +48,8 @@ dep-vet guard --check -- npm i express     # vet an install command
 dep-vet update                             # latest release and how to upgrade
 dep-vet hook claude                        # Claude Code PreToolUse hook
 dep-vet mcp                                # MCP server over stdio
+
+Want to see it on a real project? The [NodeGoat showcase](https://github.com/nassih-yassine/Dep-Vet/tree/main/examples/nodegoat) pins a commit and walks through the output.
 ```
 
 - **Metadata audits** cover nine ecosystems, advisories, typosquats against a
