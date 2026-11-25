@@ -329,6 +329,21 @@ shell, and secrets echoed to the log. Exit `0` clean, `1` warning, `2` HIGH,
 `3` unreadable path. Findings name the file and line and are not package
 allowlist entries.
 
+## Scan MCP server configs
+
+```sh
+dep-vet mcp-config                 # known config names in this directory
+dep-vet mcp-config path/to/.mcp.json
+dep-vet mcp-config --json
+```
+
+Reads `.mcp.json`, `claude_desktop_config.json`, `.cursor/mcp.json`, and
+`.vscode/mcp.json` without starting a server. Flags network launchers
+(`npx -y`, `uvx`, `curl`), packages without an exact version, literal secrets
+in `env`/headers (the value is redacted), non-https URLs, unknown script hosts,
+and text aimed at a model. Exit `0/1/2`; malformed JSON or an unreadable path
+is `3`.
+
 ## Audit an installed tree
 
 ```sh
