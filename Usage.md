@@ -116,6 +116,20 @@ capped at 2,000 packages and 50 levels, and required unresolved edges or
 truncation exit `3`. Optional/peer misses do not. Non-semver specs, dev
 dependencies, and npm hoisting are not modeled.
 
+## Plan a Maven tree
+
+```sh
+dep-vet plan maven org.slf4j:slf4j-api@2.0.17
+dep-vet plan maven org.springframework.boot:spring-boot-starter-web@3.2.0 --json
+```
+
+Fetches POMs from Maven Central and applies parent chains, properties,
+classifiers, exclusions, `dependencyManagement`, and imported BOMs. Follows
+compile/runtime dependencies with nearest-definition mediation. Profiles are
+not evaluated, ranges and `LATEST`/`RELEASE` are unresolved, and a missing POM
+or required edge exits `3`. Only `repo.maven.apache.org` is fetched; a
+repository declared inside a POM is ignored.
+
 ## See the dependency graph
 
 ```sh
