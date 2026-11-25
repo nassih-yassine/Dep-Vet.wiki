@@ -322,12 +322,16 @@ dep-vet workflows --json
 ```
 
 The scanner reads workflow YAML line-wise (no YAML parser) and ignores
-comments. It flags actions not pinned to a full commit SHA,
-`pull_request_target` with a checkout of the PR head, attacker-controlled event
-fields inside `run:`, `permissions: write-all`, downloaded scripts piped into a
-shell, and secrets echoed to the log. Exit `0` clean, `1` warning, `2` HIGH,
-`3` unreadable path. Findings name the file and line and are not package
-allowlist entries.
+comments. It flags actions not pinned to a full commit SHA (Docker: `@sha256:`
+plus 64 hex), `pull_request_target` with a per-job checkout of the PR head,
+attacker-controlled event fields inside `run:`/`script:` (inputs are INFO),
+`permissions: write-all`, downloaded scripts piped or substituted into a shell,
+secrets echoed to the log, persisted checkout credentials on privileged
+triggers, `workflow_run` artifact downloads, self-hosted pull requests,
+`secrets: inherit`, and event data written to `$GITHUB_ENV`/`$GITHUB_PATH`.
+Exit `0` clean, `1` warning, `2` HIGH, `3` unreadable path. Findings name the
+file and line and are not package allowlist entries. This is a first pass, not a
+YAML engine; use zizmor or actionlint for a deeper review.
 
 ## Scan MCP server configs
 
@@ -338,11 +342,13 @@ dep-vet mcp-config --json
 ```
 
 Reads `.mcp.json`, `claude_desktop_config.json`, `.cursor/mcp.json`, and
-`.vscode/mcp.json` without starting a server. Flags network launchers
-(`npx -y`, `uvx`, `curl`), packages without an exact version, literal secrets
-in `env`/headers (the value is redacted), non-https URLs, unknown script hosts,
-and text aimed at a model. Exit `0/1/2`; malformed JSON or an unreadable path
-is `3`.
+`.vscode/mcp.json` without starting a server; `--user` adds the per-user Claude,
+Cursor, Windsurf, VS Code, and Cline files. JSONC comments and trailing commas
+are accepted. Flags network launchers (`npx -y`, `uvx`, `curl`), packages
+without an exact version, literal secrets in `env`/headers/arguments/query
+strings (values redacted), non-https URLs, unknown script hosts, text aimed at a
+model, and server entries it cannot read. Exit `0/1/2`; malformed JSON or an
+unreadable path is `3`.
 
 ## Audit an installed tree
 

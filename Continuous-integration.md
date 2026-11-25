@@ -37,7 +37,9 @@ the script as quoted environment values, so paths with spaces work.
 
 **`uses:` pins the workflow file, not the binary.** The install step follows the
 `ref` input, so a moving `main` would run as the tool; keep `ref` on a tag you
-reviewed. Very long reports are truncated in the comment (GitHub rejects
+reviewed. The job replaces `.depvet.toml` with the base revision's copy (or
+removes it) before `dep-vet lock`, so a pull request cannot allowlist or loosen
+its own policy. Very long reports are truncated in the comment (GitHub rejects
 bodies over 65,536 characters); the full output always lands in the job log and
 the step summary. A read-only token (Dependabot or fork PRs) prints a warning
 and keeps the summary instead of failing the audit.
