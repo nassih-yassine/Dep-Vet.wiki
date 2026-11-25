@@ -369,6 +369,7 @@ dep-vet audit packages.lock.json     # NuGet
 dep-vet audit packages.config        # legacy NuGet
 dep-vet audit composer.lock          # Composer
 dep-vet audit gradle.lockfile        # Gradle dependency locking
+dep-vet audit maven-tree.txt         # mvn dependency:tree -DoutputFile=maven-tree.txt
 ```
 
 Vets every package the lockfile installs and reports the worst verdict. A cold
@@ -391,6 +392,7 @@ Exits `3` if any package could not be checked.
 | `packages.config` | `<package id version />` elements | elements without a version; unrelated XML |
 | `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
 | `gradle.lockfile` | `group:artifact:version` lines, including `buildscript-`/`settings-` variants | unlocked configurations; Gradle without dependency locking |
+| `maven-tree.txt` | every dependency line from `mvn dependency:tree -DoutputFile=...` | non-coordinate lines; an empty tree |
 | `Cargo.lock` | registry packages | git dependencies |
 | `packages.config` | `<package id version />` elements | elements without a version |
 | `composer.lock` | `packages` and `packages-dev` | dev-only advisories are still reported |
@@ -399,6 +401,20 @@ Exits `3` if any package could not be checked.
 
 Typosquat comparison uses the seed list for a whole tree, because every
 dependency would resemble some other dependency.
+
+## Audit a resolved Maven tree
+
+Maven has no lockfile, so dep-vet reads the tree Maven already resolved:
+
+```sh
+mvn dependency:tree -DoutputFile=maven-tree.txt
+dep-vet audit maven-tree.txt
+```
+
+Both the file and the copied log parse. Versions are Maven's decisions, never a
+range; the project root is skipped; a malformed dependency line or an empty tree
+exits `3`. Profiles and BOM imports are Maven's job: run it with the profiles
+you build with.
 
 ## Watch mode
 

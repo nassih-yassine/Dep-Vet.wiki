@@ -40,7 +40,7 @@ Built means merged to `main` and covered by tests.
 ## Next
 
 1. Cryptographic provenance for ecosystems beyond npm, and source-commit checks.
-2. Maven dependency trees beyond Gradle's lockfile format.
+2. A POM-based Maven resolver; resolved trees are already read from `mvn dependency:tree` output.
 3. `plan` for ecosystems beyond npm, and full npm hoisting semantics.
 
 ## Not planned
