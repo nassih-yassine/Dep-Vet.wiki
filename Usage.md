@@ -103,6 +103,22 @@ invented.
 `3` distinguishes "risky" from "scanner broke". `--help` and `--version` exit
 `0`.
 
+### Choosing what fails
+
+`--fail-on info|warn|high` moves the threshold that fails the run. The default,
+`warn`, is the table above. `--fail-on high` still reports warnings but exits
+`0` unless a HIGH finding exists; `--fail-on info` fails on any finding,
+informational ones included (exit `1`, never `2`). JSON and SARIF carry the same
+effective `exit_code` as the process, so a script reading the field cannot
+disagree with the shell.
+
+The flag applies to `audit`, `lock`, and the single-package checks (`npm`,
+`pypi`, `crates`, `go`, `jsr`, `gem`, `nuget`, `maven`, `composer`). Commands
+that own their exit code (`guard`, `hook`, `update`, `plan`, `tree`, `sbom`,
+`watch`, `inspect`, `diff`, `workflows`, `mcp-config`, `mcp`) refuse it with exit
+`3` instead of ignoring it, even when the value is the default `warn`. `guard`
+keeps its fixed hook mapping.
+
 ## Configuration
 
 `dep-vet` reads the nearest `.depvet.toml`, or `--config`.
