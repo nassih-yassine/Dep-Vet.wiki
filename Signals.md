@@ -23,7 +23,9 @@ would be; confidence is how sure the rule is. Both appear in JSON.
 | Release burst | INFO | Five or more releases in 30 days on a package with history |
 | Release after dormancy | INFO | A release after a long gap; never escalates on its own |
 | Install scripts changed | WARN; HIGH for risky commands | Hooks differ from the previous release; curl/wget/eval/shell patterns escalate |
-| Dependencies added | INFO; WARN on a lookalike | Names added by this release; never for crates `dev` or Composer platform packages |
+| Dependencies added | INFO; WARN on a lookalike | Names added by this release; never for crates `dev` or Composer platform packages, and an added name under five characters is never escalated |
+| Dependency confusion | HIGH when the public copy is the same or newer, WARN when older only | A privately routed name that also exists on the public registry; the public copy is what an unpinned resolver would install |
+| Confusion probe unchecked | INFO | The public lookup for a routed name failed; never silence |
 | Provenance dropped | WARN | The previous release carried an attestation and this one does not |
 | Provenance | evidence | Presence, and for npm a claimed builder/source; audits never claim verification |
 | Attestation subject mismatch | HIGH | npm's in-toto subject digest does not match the published tarball digest |

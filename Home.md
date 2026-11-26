@@ -4,8 +4,9 @@
 
 Dep-Vet is a single Rust binary that checks a dependency for supply-chain risk
 at the moment before it enters your project: advisories, exploit intelligence,
-install scripts, typosquats, publisher history, provenance, repository health,
-licenses, workflow hygiene, and MCP configs. It never installs or executes the
+install scripts, typosquats, dependency confusion, publisher history,
+provenance, repository health, licenses, private npm/PyPI registries, workflow
+hygiene, and MCP configs. It never installs or executes the
 package it checks.
 
 ```sh
@@ -33,6 +34,7 @@ pretending the package is clean.
 | Vet an agent's install command | `dep-vet guard --check -- npm i express` |
 | Scan CI automation | `dep-vet workflows .github/workflows` |
 | Scan MCP server configs | `dep-vet mcp-config --user` |
+| Audit a private registry tree | `dep-vet audit package-lock.json` (see [Usage](Usage#private-registries)) |
 
 ## Ecosystem coverage
 

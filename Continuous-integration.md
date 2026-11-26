@@ -64,6 +64,11 @@ configs on every push. Warnings fail the build. The generated `release.yml` is
 printed to the step summary instead of failing, because cargo-dist pipes two
 installers by design.
 
+A pull request cannot reroute or detune the check. The workflow substitutes
+`.depvet.toml` from the base revision and sets `DEPVET_NO_NPMRC=1`, so a
+project `.npmrc` cannot change routing or the default registry; use
+`.depvet.toml` (reviewed on the base branch) for repository-level routing.
+
 Real risks are fixed, not allowlisted: an unmaintained transitive dependency
 (`unsafe-libyaml`) was removed. Reviewed exceptions live in `.depvet.toml` with
 a reason and stay visible as `[ALLOWED]`.

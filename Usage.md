@@ -126,16 +126,29 @@ auth = "env:ACME_NPM_TOKEN"
 ```
 
 A repository file may route but never authenticate; an `auth` there is an
-error. `@scope:registry` entries are also discovered from `.npmrc`, and pip's
-own index configuration (`PIP_INDEX_URL`, `pip.conf`) replaces PyPI for Python.
-A PyPI index is read through its simple API, so most private mirrors work.
+error. `@scope:registry` entries are also discovered from `.npmrc` (yours and
+the project's), and pip's own index configuration (`PIP_INDEX_URL`,
+`PIP_EXTRA_INDEX_URL`, `pip.conf`) replaces PyPI for Python, with extra indexes
+tried in order when a name is missing. A PyPI index is read through its simple
+API, so most private mirrors work. `DEPVET_NO_NPMRC=1` and
+`DEPVET_NO_PIP_CONFIG=1` turn discovery off.
+
+Trust follows the source. A repository `.depvet.toml` or `.npmrc` may route
+names to **public** hosts only: only your own `~/.config/dep-vet/registries.toml`,
+`~/.npmrc`, or pip configuration may point at a private address or set
+`probe_public = false`. A project `.npmrc` never expands `${VAR}` and its
+`registry=` is ignored, so a repository cannot read the environment or replace
+the default registry. Mirror the entry into your user file when the registry
+lives on an internal address.
 
 A routed name that also exists on the public registry is reported as
 `dependency-confusion`: HIGH when the public copy is the same or a newer
 version, WARN when only older versions exist, INFO when the probe could not
-run. Set `probe_public = false` for a registry that mirrors public packages.
-The token never enters the cache, a report, or a redirect, and only the exact
-configured host may resolve to a private address.
+run. Set `probe_public = false` in the **user-level** entry for a registry that
+mirrors public packages. The probe always asks the public registry itself,
+never a configured mirror, and its answer is never cached. The token never
+enters the cache, a report, or a redirect, and only the exact configured host
+may resolve to a private address.
 
 ## Exit codes
 
