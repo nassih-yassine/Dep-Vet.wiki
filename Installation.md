@@ -66,7 +66,7 @@ sha256sum -c dep-vet-x86_64-unknown-linux-musl.tar.xz.sha256
 gh attestation verify dep-vet-x86_64-unknown-linux-musl.tar.xz \
   --repo nassih-yassine/Dep-Vet \
   --signer-workflow nassih-yassine/Dep-Vet/.github/workflows/release.yml \
-  --source-ref refs/tags/v0.16.0
+  --source-ref refs/tags/v0.17.0
 ```
 
 `dep-vet inspect npm` verifies npm Sigstore bundles offline; audits never claim
