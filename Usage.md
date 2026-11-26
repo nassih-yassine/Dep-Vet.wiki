@@ -98,6 +98,45 @@ JSON findings carry `severity` and `confidence`. SARIF is audit-only. The SBOM i
 an inventory from lockfile data; missing licenses are `NOASSERTION`, never
 invented.
 
+## Private registries
+
+`[[registries]]` in `.depvet.toml` routes a scope or a name prefix to a company
+registry:
+
+```toml
+[[registries]]
+ecosystem = "npm"          # or "pypi"
+match = "@acme"            # an npm scope, or a name prefix
+url = "https://npm.acme.internal"
+
+[[registries]]
+ecosystem = "pypi"
+match = "internal-"
+url = "https://pypi.acme.internal/simple"
+```
+
+Tokens are read only from `~/.config/dep-vet/registries.toml`:
+
+```toml
+[[registries]]
+ecosystem = "npm"
+match = "@acme"
+url = "https://npm.acme.internal"
+auth = "env:ACME_NPM_TOKEN"
+```
+
+A repository file may route but never authenticate; an `auth` there is an
+error. `@scope:registry` entries are also discovered from `.npmrc`, and pip's
+own index configuration (`PIP_INDEX_URL`, `pip.conf`) replaces PyPI for Python.
+A PyPI index is read through its simple API, so most private mirrors work.
+
+A routed name that also exists on the public registry is reported as
+`dependency-confusion`: HIGH when the public copy is the same or a newer
+version, WARN when only older versions exist, INFO when the probe could not
+run. Set `probe_public = false` for a registry that mirrors public packages.
+The token never enters the cache, a report, or a redirect, and only the exact
+configured host may resolve to a private address.
+
 ## Exit codes
 
 | Code | Meaning |
