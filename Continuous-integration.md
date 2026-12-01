@@ -15,10 +15,10 @@ permissions:
 
 jobs:
   dep-vet:
-    uses: nassih-yassine/Dep-Vet/.github/workflows/dep-vet.yml@v0.17.0
+    uses: nassih-yassine/Dep-Vet/.github/workflows/dep-vet.yml@v1.0.0
     with:
       lockfile: package-lock.json
-      ref: v0.17.0
+      ref: v1.0.0
 ```
 
 The workflow checks out with full history, installs dep-vet, diffs the lockfile
@@ -32,7 +32,7 @@ against `origin/<base>`, and keeps **one** comment updated on the pull request.
 | `3` could not check | fail |
 
 Inputs: `lockfile` (default `package-lock.json`), `base` (defaults to the PR base
-branch), and `ref` (default `v0.17.0`). They are passed as quoted environment
+branch), and `ref` (default `v1.0.0`). They are passed as quoted environment
 values, so paths with spaces work.
 
 **`uses:` pins the workflow file, not the binary.** Keep `ref` on a tag you
