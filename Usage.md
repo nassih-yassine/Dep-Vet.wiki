@@ -61,14 +61,19 @@ Maven line.
 dep-vet plan npm express@5
 dep-vet plan maven org.springframework.boot:spring-boot-starter-web@3.2.0
 dep-vet plan maven ./pom.xml
+dep-vet plan maven ./pom.xml -P native -Dskip.tests=true
 dep-vet tree package-lock.json
 ```
 
 npm ranges resolve from packuments. Maven resolves POMs with parent chains,
 child-wins properties, classifiers, exclusions, `dependencyManagement`,
-imported BOMs, and nearest-definition mediation. Profiles are never evaluated;
-ranges, `LATEST`/`RELEASE`, missing POMs, and local-only reactor parents are
-reported as unresolved. `tree` is offline and reads only `package-lock.json`
+imported BOMs, and nearest-definition mediation. Profiles are evaluated from
+`-P`/`--profiles`, `-D`/`--define` system properties, and the OS family; JDK
+activation is reported `not checked` rather than guessed. A local `pom.xml`
+builds a reactor: a `<parent>` whose `relativePath` exists on disk is read
+locally, `<modules>` are walked, and an internal dependency resolves to the
+reactor version. Version ranges and `LATEST`/`RELEASE` are reported as
+unresolved. `tree` is offline and reads only `package-lock.json`
 v2/v3.
 
 ## Inspect and diff releases

@@ -60,8 +60,9 @@ ranges and Maven POMs before install. Single-package commands are direct only.
 
 Maven has no lockfile. Dep-Vet reads Maven's own resolved tree
 (`mvn dependency:tree -DoutputFile=maven-tree.txt`) or resolves one coordinate /
-local `pom.xml` through `plan maven`. Profiles and multi-module reactors are not
-approximated.
+local `pom.xml` through `plan maven`, which evaluates profiles and walks a
+multi-module reactor. Version ranges and JDK activation remain documented
+limits.
 
 ### Why wasn't my package flagged as a typosquat?
 

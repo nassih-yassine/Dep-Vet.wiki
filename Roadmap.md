@@ -25,9 +25,7 @@ Built means merged to `main`, tested, and documented.
 
 ## Next
 
-1. Multi-module Maven reactor resolution and profile evaluation. A single
-   coordinate and a single local `pom.xml` already resolve.
-2. Publisher identity for ecosystems that do not expose it per release. npm and
+1. Publisher identity for ecosystems that do not expose it per release. npm and
    crates.io already have complete history.
 
 ## Not planned
