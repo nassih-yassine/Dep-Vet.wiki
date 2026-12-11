@@ -287,8 +287,10 @@ ecosystem's resolver, so the lockfile stays valid: `npm install --package-lock-o
 `uv lock --upgrade-package`, `go get`, `composer update`. No format is rewritten
 by hand.
 
-Install scripts are disabled (`--ignore-scripts`, `--no-scripts`), so applying a
-fix cannot run the hook the tool just flagged. `--apply` stops at the first
+npm and pnpm get `--ignore-scripts`, Composer gets `--no-scripts`, so those
+cannot run the hook the tool just flagged. Yarn and Bun have no tested
+lockfile-only equivalent; their update can run package build scripts, which is
+why `--apply` prints the command before running it. `--apply` stops at the first
 failing command and re-audits afterwards; a finding that survives is still
 reported. Unsupported lockfiles and packages that no direct version can fix are
 listed as skipped with the reason, never guessed at.

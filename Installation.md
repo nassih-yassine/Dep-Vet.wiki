@@ -56,7 +56,7 @@ from the same static musl binaries.
 | Channel | Integrity | Authenticity |
 |---|---|---|
 | GitHub release archives | `.sha256` sidecar and `sha256.sum` | SLSA provenance attestation |
-| npm | registry tarball digest | no provenance attestation yet (account 2FA blocks trusted publishing) |
+| npm | registry tarball digest | SLSA provenance from CI trusted publishing (1.0.1+); 1.0.0 was a manual publish with none |
 | Docker | image digest | cosign keyless signature, SBOM, provenance |
 | crates.io | `.crate` checksum from the index | none |
 | Linux packages | built in CI from attested archives | build provenance attestation |

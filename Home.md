@@ -6,8 +6,9 @@ Dep-Vet is a single Rust binary that checks a dependency for supply-chain risk
 at the moment before it enters your project: advisories, exploit intelligence,
 install scripts, typosquats, dependency confusion, publisher history,
 provenance, repository health, licenses, private npm/PyPI registries, workflow
-hygiene, and MCP configs. It never installs or executes the
-package it checks.
+hygiene, and MCP configs. It never executes package code during `audit`,
+`lock`, `guard`, `inspect` or `diff`; `fix --apply` runs the package manager's
+own update command, and every command is printed before it runs.
 
 ```sh
 npx @nassihyas/dep-vet npm express@5.3.0
