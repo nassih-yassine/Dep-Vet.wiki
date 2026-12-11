@@ -6,7 +6,7 @@ Built means merged to `main`, tested, and documented.
 
 - **Nine ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
   Maven/AndroidX, Composer, each with an honest `not_checked` list.
-- **Commands**: package checks, `audit`, `lock`, `watch`, `tree`, `plan`,
+- **Commands**: package checks, `audit`, `lock`, `watch`, `tree`, `plan`, `fix`,
   `inspect`, `diff`, `sbom`, `guard`, `hook`, `mcp`, `workflows`, `mcp-config`,
   and `update`; `audit` also emits SARIF.
 - **Trees**: npm graph from `package-lock.json`; npm plan from packuments;
@@ -20,12 +20,19 @@ Built means merged to `main`, tested, and documented.
 - **Automation**: GitHub Actions workflow scan, MCP/agent config scan, Claude
   Code hook, MCP server, reusable PR action.
 - **Output**: human, JSON with confidence, SARIF 2.1.0, CycloneDX 1.5, SPDX 2.3.
+- **Adoption**: `--write-baseline` / `--baseline` so an existing repository can
+  start from its current findings, and `fix` with `--apply` to act on a verdict
+  without rewriting lockfiles by hand.
 - **Reliability**: retries with backoff, deliberate cache TTLs, a five-minute
   advisory TTL with a stale cap, a 3-OS test matrix, and a self-auditing CI job.
 
 ## Next
 
-1. Publisher identity for ecosystems that do not expose it per release. npm and
+1. Reachability from an import graph (Rust and npm first), so an advisory whose
+   code is never imported is reported as such instead of as a warning.
+2. A sticky pull-request comment that updates in place, with a "new since base"
+   section.
+3. Publisher identity for ecosystems that do not expose it per release. npm and
    crates.io already have complete history.
 
 ## Not planned

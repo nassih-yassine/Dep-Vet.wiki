@@ -38,11 +38,11 @@ dep-vet lock package-lock.json --base origin/main
 `watch` re-audits on save.
 
 `--jobs N` (or `DEPVET_JOBS`) sets how many packages are audited at once. The
-default is the machine's cores capped at 8; the cap is 32, and `0` or a larger
+default is the machine's cores capped at 16; the cap is 32, and `0` or a larger
 value is exit `3`. The flag wins over the environment. Maven trees stay one
 coordinate at a time because Central answers a burst with `403`. On a
-1,090-package lockfile, the same cold audit takes 47 s at the default and 28 s
-at `--jobs 16` (`examples/benchmark` in the repository).
+317-package cold audit takes 7.5 s at `--jobs 32` and 29.7 s at `--jobs 8` on
+one measured machine, which is why 16 is the default.
 
 Supported inputs: `package-lock.json` v2/v3, `bun.lock`, `pnpm-lock.yaml`
 (v5/v6/v9), `yarn.lock` (classic/Berry), `deno.lock`, `requirements*.txt`,
@@ -272,3 +272,38 @@ dep-vet update --check
 `--check` exits `1` when newer, `0` when current, `3` on failure. The passive
 hint is silent in CI, JSON/SARIF/file output, hook, MCP, guard, and watch. Opt
 out with `DEPVET_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1`.
+
+## Fix what it finds
+
+```sh
+dep-vet fix package-lock.json              # the update each finding needs
+dep-vet fix package-lock.json --apply      # run it, then re-audit
+dep-vet fix Cargo.lock --apply --major     # allow a major jump
+```
+
+`fix` picks the lowest fixed version above the current one and delegates to the
+ecosystem's resolver, so the lockfile stays valid: `npm install --package-lock-only`,
+`pnpm update --lockfile-only`, `yarn up`, `bun update`, `cargo update --precise`,
+`uv lock --upgrade-package`, `go get`, `composer update`. No format is rewritten
+by hand.
+
+Install scripts are disabled (`--ignore-scripts`, `--no-scripts`), so applying a
+fix cannot run the hook the tool just flagged. `--apply` stops at the first
+failing command and re-audits afterwards; a finding that survives is still
+reported. Unsupported lockfiles and packages that no direct version can fix are
+listed as skipped with the reason, never guessed at.
+
+## Accept today's findings with a baseline
+
+```sh
+dep-vet audit package-lock.json --write-baseline .depvet-baseline.json
+dep-vet audit package-lock.json --baseline .depvet-baseline.json
+```
+
+The second run exits `0` for findings recorded in the baseline and still fails
+for anything new. A baselined finding stays visible, prefixed
+`known from baseline:`, with its evidence. The match is strict: package,
+version, rule id and an evidence digest (SHA-256 over the sorted label/value/url
+triples) must all agree, so a version bump or a moved advisory URL re-surfaces
+the finding. Relative paths resolve next to the lockfile, so a repository can
+commit its baseline.

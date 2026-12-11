@@ -43,7 +43,8 @@ Coverage is tiered honestly: npm, PyPI, crates.io, and Composer expose the most
 signals; registries that publish no owners, downloads, or file lists show those
 as `not checked` rather than guessing.
 
-- [Usage](Usage) — every command, input, and flag
+- [Usage](Usage) — every command, input, and flag, including `fix` and
+  `--baseline`
 - [Signals](Signals) — what each rule means and how it is worded
 - [Installation](Installation) — every channel and how to verify it
 - [CI integration](Continuous-integration) — the reusable pull-request action
