@@ -4,11 +4,12 @@ Built means merged to `main`, tested, and documented.
 
 ## Built
 
-- **Nine ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
-  Maven/AndroidX, Composer, each with an honest `not_checked` list.
+- **Ten ecosystems**: npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet,
+  Maven/AndroidX, Composer, and Pub (Dart/Flutter), each with an honest
+  `not_checked` list.
 - **Commands**: package checks, `audit`, `lock`, `watch`, `tree`, `plan`, `fix`,
   `inspect`, `diff`, `sbom`, `guard`, `hook`, `mcp`, `workflows`, `mcp-config`,
-  and `update`; `audit` also emits SARIF.
+  `cache`, `completions`, `man`, and `update`; `audit` also emits SARIF.
 - **Trees**: npm graph from `package-lock.json`; npm plan from packuments;
   Maven plan from POMs or a local `pom.xml`; Maven trees from
   `mvn dependency:tree`; 17 lockfile formats in total.

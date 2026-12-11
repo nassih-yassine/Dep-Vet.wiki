@@ -262,6 +262,18 @@ MCP config findings: network launchers, unpinned packages, literal secrets
 invisible characters, and unreadable server entries. No server is started and
 the resolved command is never printed.
 
+## Cache, completions, and the man page
+
+```sh
+dep-vet cache info     # path, size, entry count, age range, TTL
+dep-vet cache verify   # SQLite integrity check; exit 3 when corrupt
+dep-vet cache clear    # delete it; the next audit refetches
+dep-vet completions bash > ~/.local/share/bash-completion/completions/dep-vet
+dep-vet man | man -l -
+```
+
+The cache is optional: clearing it costs a refetch, never correctness.
+
 ## Stay current
 
 ```sh
