@@ -26,7 +26,8 @@ an interactive terminal, and is cached for 24 hours. Opt out with
 
 ### Can it run offline?
 
-`tree`, `workflows`, and `mcp-config` are offline. Package audits need the
+`tree`, `sbom`, `completions`, `man`, `cache` (`info`, `verify`, `clear`),
+`workflows`, and `mcp-config` are offline. Package audits need the
 registry and OSV unless the answers are already cached; a fresh cache is used
 for 24 hours (advisories five minutes). An unreachable registry is exit `3`, not
 a clean result.
@@ -45,10 +46,13 @@ failed and still shows the findings it has. An incomplete audit is never a pass.
 
 ### Which ecosystems are fully covered?
 
-npm, PyPI, crates.io, and Composer expose the most metadata. RubyGems and NuGet
-are basic: no owner list, download figure, or install-script visibility. JSR has
-no advisories. Maven has no repository/owner/download data and no lockfile. Go
-exposes advisories and versions only. Those gaps appear under `not checked`.
+npm, PyPI, crates.io, and Composer expose the most metadata. Pub exposes
+publisher, versions, repository, advisories, and dependency history, but no
+install-script visibility or download figure. RubyGems and NuGet are basic: no
+owner list, download figure, or install-script visibility. JSR has no advisories.
+Maven has no repository/owner/download data and no lockfile. Go exposes
+advisories, typosquats, deprecation, and freshness, but no owner list, download
+figure, repository link, or install-script visibility. Those gaps appear under `not checked`.
 
 ### Does it resolve transitive dependencies?
 

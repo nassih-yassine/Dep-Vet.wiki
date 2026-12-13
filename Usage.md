@@ -12,6 +12,7 @@ dep-vet gem rack@3.2.9
 dep-vet nuget Newtonsoft.Json@13.0.3
 dep-vet maven org.slf4j:slf4j-api@2.0.17
 dep-vet composer monolog/monolog@3.13.0
+dep-vet pub http@1.2.2
 ```
 
 Add `--json` for machine output. A near `package-lock.json` joins the
@@ -40,16 +41,19 @@ dep-vet lock package-lock.json --base origin/main
 `--jobs N` (or `DEPVET_JOBS`) sets how many packages are audited at once. The
 default is the machine's cores capped at 16; the cap is 32, and `0` or a larger
 value is exit `3`. The flag wins over the environment. Maven trees stay one
-coordinate at a time because Central answers a burst with `403`. On a
-317-package cold audit takes 7.5 s at `--jobs 32` and 29.7 s at `--jobs 8` on
-one measured machine, which is why 16 is the default.
+coordinate at a time because Central answers a burst with `403`. A 317-package
+cold audit takes 7.5 s at `--jobs 32` and 29.7 s at `--jobs 8` on one measured
+machine, which is why 16 is the default.
 
 Supported inputs: `package-lock.json` v2/v3, `bun.lock`, `pnpm-lock.yaml`
-(v5/v6/v9), `yarn.lock` (classic/Berry), `deno.lock`, `requirements*.txt`,
-`Pipfile.lock`, `poetry.lock`, `uv.lock`, `Cargo.lock`, `go.mod`,
-`Gemfile.lock`, `packages.lock.json`, `packages.config`, `composer.lock`,
-`gradle.lockfile`, and `maven-tree.txt` from
-`mvn dependency:tree -DoutputFile=maven-tree.txt`.
+(v5/v6/v9), `yarn.lock` (classic/Berry), `deno.lock`, `requirements*.txt` and
+`*-requirements.txt`, `Pipfile.lock`, `poetry.lock`, `uv.lock`, `Cargo.lock`,
+`go.mod`, `Gemfile.lock`, `packages.lock.json`, `packages.config`,
+`composer.lock`, `pubspec.lock`, `gradle.lockfile`,
+`buildscript-gradle.lockfile`, `settings-gradle.lockfile`, and
+`maven-tree.txt` / `dependency-tree.txt` / `mvn-dependency-tree.txt` from
+`mvn dependency:tree -DoutputFile=maven-tree.txt`. That is 18 parser formats
+across 21 file names.
 
 Anything that cannot be resolved becomes an incomplete result (exit `3`), not a
 silent skip: unpinned pip lines, git/URL sources, a v1 npm lockfile, a malformed
@@ -73,8 +77,11 @@ activation is reported `not checked` rather than guessed. A local `pom.xml`
 builds a reactor: a `<parent>` whose `relativePath` exists on disk is read
 locally, `<modules>` are walked, and an internal dependency resolves to the
 reactor version. Version ranges and `LATEST`/`RELEASE` are reported as
-unresolved. `tree` is offline and reads only `package-lock.json`
-v2/v3.
+unresolved. `tree` is offline and reads the graph a lockfile already resolved:
+`package-lock.json` v2/v3, `Cargo.lock`, `yarn.lock` classic, `composer.lock`,
+`poetry.lock`, `uv.lock`, `packages.lock.json`, or `Gemfile.lock`; a format
+that records no edges (`go.mod`, `gradle.lockfile`) is refused rather than
+guessed.
 
 ## Inspect and diff releases
 
@@ -177,11 +184,11 @@ effective `exit_code` as the process, so a script reading the field cannot
 disagree with the shell.
 
 The flag applies to `audit`, `lock`, and the single-package checks (`npm`,
-`pypi`, `crates`, `go`, `jsr`, `gem`, `nuget`, `maven`, `composer`). Commands
-that own their exit code (`guard`, `hook`, `update`, `plan`, `tree`, `sbom`,
-`watch`, `inspect`, `diff`, `workflows`, `mcp-config`, `mcp`) refuse it with exit
-`3` instead of ignoring it, even when the value is the default `warn`. `guard`
-keeps its fixed hook mapping.
+`pypi`, `crates`, `go`, `jsr`, `gem`, `nuget`, `maven`, `composer`, `pub`).
+Commands that own their exit code (`fix`, `guard`, `hook`, `update`, `plan`,
+`tree`, `sbom`, `watch`, `inspect`, `diff`, `workflows`, `mcp-config`, `mcp`,
+`cache`, `completions`, `man`) refuse it with exit `3` instead of ignoring it,
+even when the value is the default `warn`. `guard` keeps its fixed hook mapping.
 
 ## Configuration
 
@@ -220,16 +227,19 @@ registry value is `not checked`.
 ```sh
 dep-vet guard --check -- npm i express
 dep-vet hook install claude --write
+dep-vet hook uninstall claude
 dep-vet mcp
 dep-vet mcp --print-config
 ```
 
-`guard` audits packages named in an install command. The Claude hook maps HIGH
-to deny and WARN to ask (deny with `--strict`) and always exits `0`. The MCP
-server exposes `vet_package`, `vet_command`, and `vet_lockfile_change` over
-stdio and is listed in the official MCP Registry.
+`guard` audits packages named in an install command; `guard --stdin` reads the
+command from standard input for an agent that already has it there. The Claude
+hook maps HIGH to deny and WARN to ask (deny with `--strict`) and always exits
+`0`; `hook uninstall claude` prints the settings diff and writes only with
+`--write`. The MCP server exposes `vet_package`, `vet_command`, and
+`vet_lockfile_change` over stdio and is listed in the official MCP Registry.
 
-OpenCode / Claude / Cursor config:
+OpenCode (`opencode.jsonc`) groups servers under `mcp.servers`:
 
 ```jsonc
 {
@@ -239,6 +249,20 @@ OpenCode / Claude / Cursor config:
         "type": "local",
         "command": ["dep-vet", "mcp"]
       }
+    }
+  }
+}
+```
+
+Claude Code and Cursor use `mcpServers` with a string `command` and `args`;
+`dep-vet mcp --print-config` prints that shape and the `claude mcp add` line:
+
+```json
+{
+  "mcpServers": {
+    "dep-vet": {
+      "command": "/path/to/dep-vet",
+      "args": ["mcp"]
     }
   }
 }
@@ -273,17 +297,24 @@ dep-vet man | man -l -
 ```
 
 The cache is optional: clearing it costs a refetch, never correctness.
+`DEPVET_CACHE_DIR` moves the database (a relative or empty value is ignored and
+caching turns off), `DEPVET_CACHE_TTL_SECONDS` changes the metadata TTL, and
+`DEPVET_NO_CACHE=1` is the same as `--no-cache`.
 
 ## Stay current
 
 ```sh
 dep-vet update
 dep-vet update --check
+dep-vet update --json
 ```
 
-`--check` exits `1` when newer, `0` when current, `3` on failure. The passive
-hint is silent in CI, JSON/SARIF/file output, hook, MCP, guard, and watch. Opt
-out with `DEPVET_NO_UPDATE_CHECK=1` or `NO_UPDATE_NOTIFIER=1`.
+`--check` exits `1` when newer, `0` when current, `3` on failure. `--json`
+prints `current`, `latest`, `update_available`, `channel`, the channel's
+`command` (`null` when it has none), and `release_url`, without changing the
+exit code. The passive hint is silent in CI, JSON/SARIF/file output, hook, MCP,
+guard, and watch. Opt out with `DEPVET_NO_UPDATE_CHECK=1` or
+`NO_UPDATE_NOTIFIER=1`.
 
 ## Fix what it finds
 
@@ -294,18 +325,19 @@ dep-vet fix Cargo.lock --apply --major     # allow a major jump
 ```
 
 `fix` picks the lowest fixed version above the current one and delegates to the
-ecosystem's resolver, so the lockfile stays valid: `npm install --package-lock-only`,
-`pnpm update --lockfile-only`, `yarn up`, `bun update`, `cargo update --precise`,
-`uv lock --upgrade-package`, `go get`, `composer update`. No format is rewritten
-by hand.
+ecosystem's resolver, so the lockfile stays valid:
+`npm install --package-lock-only`, `pnpm update --lockfile-only`,
+`yarn upgrade` (Classic) or `yarn up` (Berry), `bun update`,
+`cargo update --precise`, `uv lock --upgrade-package`, `go get`,
+`composer update`. No format is rewritten by hand.
 
-npm and pnpm get `--ignore-scripts`, Composer gets `--no-scripts`, so those
-cannot run the hook the tool just flagged. Yarn and Bun have no tested
-lockfile-only equivalent; their update can run package build scripts, which is
-why `--apply` prints the command before running it. `--apply` stops at the first
-failing command and re-audits afterwards; a finding that survives is still
-reported. Unsupported lockfiles and packages that no direct version can fix are
-listed as skipped with the reason, never guessed at.
+npm, pnpm, Bun, and Yarn Classic get `--ignore-scripts`; Yarn Berry gets
+`--mode=skip-build`; Composer gets `--no-scripts --no-plugins --no-install`.
+None of them can run the hook the tool just flagged, and `--apply` still prints
+each command before running it. `--apply` stops at the first failing command and
+re-audits afterwards; a finding that survives is still reported. Unsupported
+lockfiles and packages that no direct version can fix are listed as skipped
+with the reason, never guessed at.
 
 ## Accept today's findings with a baseline
 

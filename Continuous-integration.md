@@ -15,10 +15,10 @@ permissions:
 
 jobs:
   dep-vet:
-    uses: nassih-yassine/Dep-Vet/.github/workflows/dep-vet.yml@v1.0.0
+    uses: nassih-yassine/Dep-Vet/.github/workflows/dep-vet.yml@v1.5.0
     with:
       lockfile: package-lock.json
-      ref: v1.0.0
+      ref: v1.5.0
 ```
 
 The workflow checks out with full history, installs dep-vet, diffs the lockfile
@@ -32,7 +32,7 @@ against `origin/<base>`, and keeps **one** comment updated on the pull request.
 | `3` could not check | fail |
 
 Inputs: `lockfile` (default `package-lock.json`), `base` (defaults to the PR base
-branch), and `ref` (default `v1.0.0`). They are passed as quoted environment
+branch), and `ref` (default `v1.5.0`). They are passed as quoted environment
 values, so paths with spaces work.
 
 **`uses:` pins the workflow file, not the binary.** Keep `ref` on a tag you
@@ -40,10 +40,10 @@ reviewed. The job replaces `.depvet.toml` with the base revision's copy (or
 removes it) before `dep-vet lock`, so a pull request cannot allowlist or loosen
 its own policy.
 
-Long reports are truncated in the comment (GitHub rejects bodies over 65,536
-characters), but the full output lands in the job log and the step summary. A
-read-only token (Dependabot or fork PRs) prints a warning and keeps the summary
-instead of failing the audit.
+Long reports are truncated in the comment at 60,000 characters, below GitHub's
+65,536-character body limit, but the full output lands in the job log and the
+step summary. A read-only token (Dependabot or fork PRs) prints a warning and
+keeps the summary instead of failing the audit.
 
 ## SARIF instead
 
@@ -85,7 +85,7 @@ git config core.hooksPath .githooks
 `.github/workflows/refresh-popular.yml` regenerates the download-ranked npm
 candidate list every Monday at 04:00 UTC, or on demand. It refuses a diff over
 200 lines or a seed that lost an `ANCHORS` entry, validates with `cargo test`,
-pushes `bot/refresh-popular-npm`, opens or updates a PR, enables auto-merge, and
+pushes `bot/refresh-popular`, opens or updates a PR, enables auto-merge, and
 approves the bot PR's parked CI run.
 
 ## Roll your own job

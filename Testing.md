@@ -10,7 +10,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-The suite is roughly 900 tests: unit tests in each module and an end-to-end
+The suite is 1,149 tests: unit tests in each module and an end-to-end
 suite that runs the real binary against a local fake registry.
 
 ## End-to-end shape

@@ -39,10 +39,10 @@ pretending the package is clean.
 
 ## Ecosystem coverage
 
-npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet, Maven/AndroidX, and Composer.
-Coverage is tiered honestly: npm, PyPI, crates.io, and Composer expose the most
-signals; registries that publish no owners, downloads, or file lists show those
-as `not checked` rather than guessing.
+npm, PyPI, crates.io, Go, JSR, RubyGems, NuGet, Maven/AndroidX, Composer, and
+Pub (Dart/Flutter). Coverage is tiered honestly: npm, PyPI, crates.io, and
+Composer expose the most signals; registries that publish no owners, downloads,
+or file lists show those as `not checked` rather than guessing.
 
 - [Usage](Usage) — every command, input, and flag, including `fix` and
   `--baseline`

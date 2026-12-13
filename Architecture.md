@@ -8,7 +8,8 @@ server. Nothing executes package code.
 ```
 command
   -> parse spec / lockfile / config
-  -> registry client(s)          (npm, PyPI, crates, Go, JSR, RubyGems, NuGet, Maven, Composer)
+  -> registry client(s)          (npm, PyPI, crates, Go, JSR, RubyGems, NuGet,
+                                  Maven, Composer, Pub)
   -> OSV + EPSS + CISA KEV       (per version, batched where possible)
   -> deps.dev Scorecard          (per repository, weekly cache)
   -> signals                     (pure: PackageMeta + now -> findings)
@@ -18,7 +19,9 @@ command
 
 Two branches never fetch metadata:
 
-- `tree` reads a resolved `package-lock.json` graph.
+- `tree` reads a graph a lockfile already resolved: `package-lock.json`,
+  `Cargo.lock`, `yarn.lock`, `composer.lock`, `poetry.lock`, `uv.lock`,
+  `packages.lock.json`, or `Gemfile.lock`.
 - `workflows` and `mcp-config` read local text and never start a server.
 
 `plan` is the only resolver, and it never downloads a tarball: npm reads
@@ -30,9 +33,9 @@ packuments, Maven reads POMs.
 |---|---|
 | Surface | `cli.rs`, `main.rs`, `report.rs`, `progress.rs`, `branding.rs` |
 | Model | `model.rs`, `date.rs`, `version.rs`, `cache.rs`, `http.rs`, `netpolicy.rs` |
-| Registry clients | `registry.rs`, `pypi.rs`, `crates.rs`, `go.rs`, `jsr.rs`, `rubygems.rs`, `nuget.rs`, `maven.rs`, `composer.rs` |
+| Registry clients | `registry.rs`, `pypi.rs`, `crates.rs`, `go.rs`, `jsr.rs`, `rubygems.rs`, `nuget.rs`, `maven.rs`, `composer.rs`, `pubdev.rs` |
 | Trees | `lockfile.rs`, `graph.rs`, `plan.rs`, `maven_plan.rs` |
-| Intelligence | `osv.rs`, `exploit.rs`, `scorecard.rs`, `license.rs`, `typosquat.rs`, `signals.rs` |
+| Intelligence | `osv.rs`, `exploit.rs`, `scorecard.rs`, `license.rs`, `typosquat.rs`, `signals/` |
 | Archives | `archive/`, `rules.rs`, `inspect.rs`, `provenance.rs` |
 | Automation | `guard.rs`, `intent.rs`, `hook/`, `mcp.rs`, `workflows.rs`, `mcp_config.rs` |
 | Output/integration | `sarif.rs`, `sbom.rs`, `watch.rs`, `update.rs` |
