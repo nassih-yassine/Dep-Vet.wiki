@@ -21,6 +21,10 @@ jobs:
       ref: v1.5.0
 ```
 
+Set `upload_sarif: true` and grant `security-events: write` to also upload a
+SARIF report of the whole lockfile to code scanning, so findings annotate the PR.
+
+
 The workflow checks out with full history, installs dep-vet, diffs the lockfile
 against `origin/<base>`, and keeps **one** comment updated on the pull request.
 

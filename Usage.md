@@ -236,8 +236,14 @@ dep-vet mcp --print-config
 command from standard input for an agent that already has it there. The Claude
 hook maps HIGH to deny and WARN to ask (deny with `--strict`) and always exits
 `0`; `hook uninstall claude` prints the settings diff and writes only with
-`--write`. The MCP server exposes `vet_package`, `vet_command`, and
+`--write`. The MCP server exposes `vet_package`, `vet_command`, `vet_fix`, and
 `vet_lockfile_change` over stdio and is listed in the official MCP Registry.
+`vet_fix` returns the target version and the lockfile-only command that closes a
+finding, or says plainly that the ecosystem has no exact-pin command.
+
+`dep-vet init` prints a starter `.depvet.toml`, the pinned reusable-workflow
+caller, and a short agent instruction block; `--write` creates the first two and
+refuses to overwrite without `--force`.
 
 OpenCode (`opencode.jsonc`) groups servers under `mcp.servers`:
 
